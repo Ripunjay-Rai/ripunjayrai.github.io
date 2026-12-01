@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Ripunjay Rai"
 title_separator          : "-"
 name                     : "Ripunjay Rai"
-description              : "Physics Researcher | DFT | Computational Materials Science | 2D Materials & Heterostructures"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : "Computational Physics | DFT & Machine Learning | Molecular Dynamics And Structure Stability | Machine-Learning Interatomic Potentials"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : "https://ripunjay-rai.github.io/ripunjayrai.github.io/"
 baseurl                  : ""
 repository               : "Ripunjay-Rai/ripunjayrai.github.io"
@@ -22,7 +22,7 @@ repository               : "Ripunjay-Rai/ripunjayrai.github.io"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "https://media.licdn.com/dms/image/v2/D5603AQFVbv4WxIqmXw/profile-displayphoto-scale_400_400/B56ZygCdrIHYAk-/0/1772211527086?e=1793232000&v=beta&t=EWGmw8I7ASICJzgAwwQ8AryWESOjC7GsY6MI7UpYFN0"
+  avatar           : "https://media.licdn.com/dms/image/v2/D5603AQFVbv4WxIqmXw/profile-displayphoto-scale_400_400/B56ZygCdrIHYAk-/0/1772211527086?e=1797465600&v=beta&t=axDCFlCwTIxRVItJ4G4LrYg4UObdrquiHLD8R5ZdP5o"
   name             : "Ripunjay Rai"
   pronouns         :  "He/Him"  
   bio              : "Computational Physics | DFT & Machine Learning | Molecular Dynamics And Structure Stability | Machine-Learning Interatomic Potentials"
