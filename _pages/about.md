@@ -1,6 +1,6 @@
 ---
 permalink: /
-title:  <h1 style="font-size: 36px; color: #728b43;"> Welcome to Ripunjay's Profile </h1>
+title:  "Welcome to Ripunjay's Profile"
 author_profile: true
 redirect_from: 
   - /about/
