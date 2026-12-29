@@ -10,7 +10,7 @@ redirect_from:
 
 <link rel="stylesheet" href="{{ '/assets/css/cv-vibrant.css' | relative_url }}?v=4">
 
-<link rel="stylesheet" href="{{ '/assets/css/research-motion.css' | relative_url }}?v=2">
+<link rel="stylesheet" href="{{ '/assets/css/research-motion.css' | relative_url }}?v=3">
 <link rel="stylesheet" href="{{ '/assets/css/application-tools.css' | relative_url }}?v=1">
 
 <div class="rr-cv">
