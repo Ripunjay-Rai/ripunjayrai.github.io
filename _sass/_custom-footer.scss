@@ -1,56 +1,63 @@
-/* Compact, centered site footer */
+/* Narrow, unobtrusive site footer */
 .page__footer {
-  padding: 1.15rem 1rem 1.25rem;
-  margin-top: 2.5rem;
+  box-sizing: border-box;
+  width: min(100% - 2rem, 540px);
+  max-width: 540px;
+  float: none;
+  clear: both;
+  margin: 2rem auto 1.25rem;
+  padding: .65rem .7rem .75rem;
+  border-radius: 12px;
 }
 .page__footer-follow,
 .page__footer-copyright {
-  width: min(100%, 860px);
-  margin-left: auto;
-  margin-right: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
 }
 .page__footer-follow {
-  padding: .75rem 1.1rem;
-  border: 1px solid rgba(128, 140, 175, .2);
-  border-radius: 12px 12px 0 0;
-  background: rgba(110, 120, 165, .055);
+  padding: .5rem .75rem;
+  border: 1px solid rgba(128, 140, 175, .18);
+  border-radius: 9px 9px 0 0;
+  background: rgba(110, 120, 165, .045);
 }
 .page__footer-follow .social-icons {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: .35rem 1.1rem;
+  gap: .25rem .8rem;
   margin: 0;
   padding: 0;
-  font-size: .78rem;
+  font-size: .7rem;
 }
-.page__footer-follow .social-icons li {
-  margin: 0;
-}
+.page__footer-follow .social-icons li { margin: 0; }
 .page__footer-follow .social-icons a {
   display: inline-flex;
   align-items: center;
-  gap: .35rem;
+  gap: .3rem;
   text-decoration: none;
 }
 .page__footer-copyright {
-  padding: .8rem 1.1rem .9rem;
-  border: 1px solid rgba(128, 140, 175, .2);
+  padding: .55rem .75rem .65rem;
+  border: 1px solid rgba(128, 140, 175, .18);
   border-top: 0;
-  border-radius: 0 0 12px 12px;
-  background: rgba(110, 120, 165, .035);
+  border-radius: 0 0 9px 9px;
+  background: rgba(110, 120, 165, .025);
   color: inherit;
-  font-size: .68rem;
-  line-height: 1.65;
+  font-size: .61rem;
+  line-height: 1.5;
   text-align: center;
-  opacity: .82;
+  opacity: .78;
 }
-.page__footer-copyright a {
-  white-space: nowrap;
-}
+.page__footer-copyright a { white-space: normal; }
 @media (max-width: 600px) {
-  .page__footer { padding: .8rem .75rem 1rem; }
-  .page__footer-follow, .page__footer-copyright { width: 100%; }
-  .page__footer-follow .social-icons { justify-content: center; }
-  .page__footer-copyright { font-size: .64rem; }
+  .page__footer {
+    width: calc(100% - 1.25rem);
+    max-width: 540px;
+    margin: 1.5rem auto .75rem;
+    padding: .45rem;
+  }
+  .page__footer-copyright { font-size: .58rem; }
 }
