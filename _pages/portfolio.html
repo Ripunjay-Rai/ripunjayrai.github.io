@@ -1,14 +1,42 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "Research Portfolio"
 permalink: /portfolio/
 author_profile: true
 ---
 
-{% include base_path %}
+<link rel="stylesheet" href="{{ '/assets/css/portfolio-vibrant.css' | relative_url }}?v=1">
 
+<div class="rr-portfolio">
+  <section class="rr-port-hero">
+    <div class="rr-port-hero-copy">
+      <span class="rr-port-kicker"><i></i> RESEARCH PORTFOLIO · COMPUTATIONAL MATERIALS SCIENCE</span>
+      <h1>From atoms<br>to <em>materials discovery.</em></h1>
+      <p>Exploring materials and atomic-scale phenomena through first-principles calculations, atomistic modelling and machine-learning approaches.</p>
+      <div class="rr-port-tags"><span>Density Functional Theory</span><span>Atomistic Modelling</span><span>Machine Learning</span></div>
+    </div>
+    <div class="rr-port-visual" aria-hidden="true"><div class="rr-port-orbit rr-port-orbit-a"></div><div class="rr-port-orbit rr-port-orbit-b"></div><div class="rr-port-orbit rr-port-orbit-c"></div><span class="rr-port-core">DFT</span><i class="rr-port-dot rr-port-dot-a"></i><i class="rr-port-dot rr-port-dot-b"></i><i class="rr-port-dot rr-port-dot-c"></i><span class="rr-port-visual-caption">COMPUTE · UNDERSTAND · DISCOVER</span></div>
+  </section>
 
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
+  <section class="rr-port-intro">
+    <div><span class="rr-port-overline">RESEARCH APPROACH</span><h2>Understanding materials at the atomic scale.</h2></div>
+    <p>My work combines quantum-mechanical simulations and data-driven modelling to investigate structure, stability and electronic properties of functional materials. The focus spans two-dimensional materials for energy storage and emerging machine-learning methods for atomistic systems.</p>
+  </section>
 
+  <section class="rr-port-projects">
+    <div class="rr-port-section-heading"><div><span class="rr-port-overline">SELECTED WORK</span><h2>Research themes & projects</h2></div><span class="rr-port-count">04 AREAS</span></div>
+    <div class="rr-port-grid">
+      <article class="rr-port-card rr-port-card-featured"><div class="rr-port-card-top"><span class="rr-port-number">01</span><span class="rr-port-status">CURRENT RESEARCH</span></div><div class="rr-port-symbol">✳</div><h3>Machine-learning interatomic potentials for metal clusters</h3><p>Developing and exploring machine-learning interatomic potentials and atomistic modelling strategies for metal-cluster systems, with an emphasis on describing atomic interactions and understanding structural properties.</p><div class="rr-port-chips"><span>ML Interatomic Potentials</span><span>Metal Clusters</span><span>Atomistic Modelling</span></div><div class="rr-port-foot">PROJECT ASSOCIATE · CNMS, JAIN UNIVERSITY</div></article>
+      <article class="rr-port-card"><div class="rr-port-card-top"><span class="rr-port-number">02</span><span class="rr-port-status">MASTER'S DISSERTATION</span></div><div class="rr-port-symbol">◈</div><h3>First-principles modelling of 2D transition-metal dichalcogenides</h3><p>Investigated two-dimensional transition-metal dichalcogenides for supercapacitor applications using Density Functional Theory, examining structural optimisation, energetic stability and electronic properties.</p><div class="rr-port-chips"><span>DFT</span><span>2D Materials</span><span>Supercapacitors</span></div><div class="rr-port-foot">M.SC. PHYSICS · CENTRAL UNIVERSITY OF PUNJAB</div></article>
+      <article class="rr-port-card"><div class="rr-port-card-top"><span class="rr-port-number">03</span><span class="rr-port-status">PUBLISHED RESEARCH</span></div><div class="rr-port-symbol">◎</div><h3>Janus TiSTe/TiSeTe heterobilayers for energy storage</h3><p>First-principles analysis of Janus heterobilayers, focusing on electronic properties and quantum capacitance to assess their potential as high-performance supercapacitor electrodes.</p><div class="rr-port-chips"><span>Janus Heterobilayers</span><span>Quantum Capacitance</span><span>Electronic Structure</span></div><div class="rr-port-foot">JOURNAL OF ENERGY STORAGE · 2026</div><a class="rr-port-link" href="{{ '/publications/' | relative_url }}">Explore publication <span>↗</span></a></article>
+      <article class="rr-port-card"><div class="rr-port-card-top"><span class="rr-port-number">04</span><span class="rr-port-status">PUBLISHED RESEARCH</span></div><div class="rr-port-symbol">⌬</div><h3>Electronic properties and quantum capacitance of 2D compounds</h3><p>DFT studies of transition-metal diselenides and sulfides, examining electronic structure, surface charge density and quantum capacitance for energy-storage applications.</p><div class="rr-port-chips"><span>Transition-metal Compounds</span><span>Charge Density</span><span>Energy Storage</span></div><div class="rr-port-foot">COMPUTATIONAL CONDENSED MATTER · 2025<br>MATERIALS CHEMISTRY AND PHYSICS · 2025</div><a class="rr-port-link" href="{{ '/publications/' | relative_url }}">Explore publications <span>↗</span></a></article>
+    </div>
+  </section>
+
+  <section class="rr-port-method">
+    <div><span class="rr-port-overline">COMPUTATIONAL TOOLKIT</span><h2>Methods & tools</h2><p>From electronic-structure calculations to atomistic simulation and scientific programming.</p></div>
+    <div class="rr-port-tool-groups"><div><b>01</b><strong>First-principles methods</strong><span>Density Functional Theory · Structural optimisation · Total energies · Band structures · Density of states · Charge-density analysis · Quantum capacitance</span></div><div><b>02</b><strong>Simulation & visualisation</strong><span>VASP · Quantum ESPRESSO · LAMMPS · CALYPSO · ASE · VESTA · XCrySDen · XMGrace</span></div><div><b>03</b><strong>Programming & data</strong><span>Python · C · C++ · MATLAB</span></div></div>
+  </section>
+
+  <section class="rr-port-contact"><div><span class="rr-port-kicker">LET'S CONNECT</span><h2>Ideas become insight through collaboration.</h2><p>Interested in computational materials science, first-principles simulations or machine-learning approaches to materials discovery?</p></div><a href="mailto:riounjayrai1542@gmail.com">Get in touch <span>↗</span></a></section>
+</div>
