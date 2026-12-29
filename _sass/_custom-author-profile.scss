@@ -2,7 +2,7 @@
 .author-profile-card{position:relative;margin:0 0 2rem;padding:1.15rem .95rem 1.1rem;border:1px solid rgba(112,105,220,.2);border-radius:20px;background:linear-gradient(155deg,rgba(91,83,198,.09),rgba(21,169,151,.07) 60%,rgba(255,176,125,.08));box-shadow:0 12px 30px rgba(39,47,95,.07);overflow:hidden}
 .author-profile-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#6559dc,#16b6a2,#f3a36d)}
 .author-profile-card .author__avatar{position:relative;margin:0 auto 1rem;text-align:center}
-.author-profile-card .author__avatar img{width:150px;height:150px;max-width:70%;object-fit:cover;border-radius:50%;border:5px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(102,89,223,.22),0 12px 28px rgba(35,45,91,.2);transition:transform .3s ease,box-shadow .3s ease}
+.author-profile-card .author__avatar img{width:150px;height:150px;max-width:70%;object-fit:cover;object-position:center 15%;border-radius:50%;border:5px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(102,89,223,.22),0 12px 28px rgba(35,45,91,.2);transition:transform .3s ease,box-shadow .3s ease}
 .author-profile-card .author__avatar img:hover{transform:scale(1.035);box-shadow:0 0 0 6px rgba(19,169,151,.3),0 15px 32px rgba(35,45,91,.24)}
 .author-profile-card .author__content{text-align:center}
 .author-profile-card .author__name{margin:.35rem 0 .15rem;font-size:1.3rem;font-weight:850;letter-spacing:-.035em;color:var(--global-text-color)}
