@@ -17,6 +17,7 @@ redirect_from:
       <p class="rr-cv-intro">Computational materials science researcher working across first-principles calculations, atomistic modelling and machine-learning interatomic potentials.</p>
       <div class="rr-cv-hero-tags"><span>DFT</span><span>Atomistic Modelling</span><span>Machine Learning</span></div>
     </div>
+    <div class="rr-profile-portrait rr-cv-portrait"><img src="{{ '/images/profile.png' | relative_url }}" alt="Portrait of Ripunjay Rai" loading="eager"></div>
     <div class="rr-cv-orbit-art" aria-hidden="true">
       <div class="rr-cv-orbit rr-cv-orbit-one"></div><div class="rr-cv-orbit rr-cv-orbit-two"></div><div class="rr-cv-orbit rr-cv-orbit-three"></div>
       <div class="rr-cv-nucleus">R</div><i class="rr-cv-electron rr-cv-e1"></i><i class="rr-cv-electron rr-cv-e2"></i><i class="rr-cv-electron rr-cv-e3"></i>
