@@ -1,0 +1,35 @@
+/* A brief decorative atom-orbit navigation transition, shared by every page. */
+.rr-page-transition{
+  position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse at 50% 48%,rgba(41,110,137,.38),transparent 46%),var(--rr-brand-gradient,linear-gradient(125deg,#17264c,#343078,#5947bd));
+  opacity:0;visibility:hidden;pointer-events:none;user-select:none;
+}
+.rr-page-transition::before{
+  content:"";position:absolute;inset:-40%;z-index:-1;opacity:.21;transform:rotate(-16deg);
+  background:radial-gradient(circle,rgba(143,240,221,.72) 0 2px,transparent 3px) 0 0/56px 56px,
+  linear-gradient(90deg,transparent 49%,rgba(143,240,221,.18) 50%,transparent 51%) 0 0/56px 56px,
+  linear-gradient(0deg,transparent 49%,rgba(176,163,255,.18) 50%,transparent 51%) 0 0/56px 56px;
+  mask-image:radial-gradient(ellipse at center,black 0,transparent 64%);
+}
+.rr-transition-field{position:relative;width:clamp(130px,22vw,214px);aspect-ratio:1;display:grid;place-items:center;perspective:520px;transform-style:preserve-3d}
+.rr-transition-core{position:absolute;width:27%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff,#87f2dc 28%,#20b9ad 64%,#1a6487);box-shadow:0 0 26px #80f0dc8a,0 0 70px #80f0dc4f}
+.rr-transition-orbit{position:absolute;inset:2%;border:1.5px solid var(--rr-orbit-color,#80f0dc);border-radius:50%;transform-style:preserve-3d;box-shadow:0 0 12px #a9a9ff36;transform:rotateZ(var(--rr-orbit-angle)) rotateX(63deg)}
+.rr-transition-orbit i{position:absolute;inset:0;border-radius:50%;transform:rotate(var(--rr-orbit-phase))}
+.rr-transition-orbit i::after{content:"";position:absolute;left:calc(50% - 7px);top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 28% 25%,#fff,var(--rr-orbit-color) 50%,#437293);box-shadow:0 0 14px var(--rr-orbit-color)}
+.rr-transition-orbit-a{--rr-orbit-angle:12deg;--rr-orbit-phase:18deg;--rr-orbit-color:#80f0dc}
+.rr-transition-orbit-b{--rr-orbit-angle:72deg;--rr-orbit-phase:158deg;--rr-orbit-color:#b0a3ff}
+.rr-transition-orbit-c{--rr-orbit-angle:132deg;--rr-orbit-phase:276deg;--rr-orbit-color:#ffbd91}
+.rr-transition-scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--rr-brand-edge,linear-gradient(90deg,#80f0dc,#b0a3ff,#ffbd91));box-shadow:0 0 22px #80f0dc}
+.rr-page-transition.is-exiting,.rr-page-transition.is-entering,html[data-rr-arrive] .rr-page-transition{visibility:visible}
+.rr-page-transition.is-exiting{animation:rr-page-cover .22s ease-out both}
+.rr-page-transition.is-entering{animation:rr-page-reveal .42s ease-in-out both}
+html[data-rr-arrive] .rr-page-transition:not(.is-entering){animation:rr-page-reveal .42s ease .65s both}
+.rr-page-transition:is(.is-exiting,.is-entering) .rr-transition-field{animation:rr-atom-turn .85s cubic-bezier(.2,.7,.3,1) both}
+.rr-page-transition:is(.is-exiting,.is-entering) .rr-transition-orbit i{animation:rr-electron-pass .85s linear both}
+.rr-page-transition:is(.is-exiting,.is-entering) .rr-transition-scan{animation:rr-wave-scan .55s ease-in-out both}
+@keyframes rr-page-cover{0%{opacity:0}100%{opacity:1}}
+@keyframes rr-page-reveal{0%,14%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes rr-atom-turn{0%{transform:rotateZ(-32deg) scale(.65)}100%{transform:rotateZ(98deg) scale(1.16)}}
+@keyframes rr-electron-pass{to{transform:rotate(calc(var(--rr-orbit-phase) + 300deg))}}
+@keyframes rr-wave-scan{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(100vh);opacity:0}}
+@media print,(prefers-reduced-motion:reduce){.rr-page-transition{display:none!important;animation:none!important}}
