@@ -61,3 +61,10 @@
 @media(max-width:800px){.rr-port-hero{grid-template-columns:1fr}.rr-port-visual{min-height:230px;grid-row:1}.rr-port-intro,.rr-port-method{grid-template-columns:1fr;gap:1rem}.rr-port-grid{grid-template-columns:1fr}.rr-port-card{min-height:0}.rr-port-contact{align-items:flex-start;flex-direction:column}}
 @media(max-width:540px){.rr-portfolio{margin:1rem auto 2rem}.rr-port-hero{padding:1.5rem;border-radius:19px}.rr-port-visual{min-height:210px}.rr-port-orbit{width:200px;height:200px}.rr-port-orbit-b{width:155px;height:155px}.rr-port-orbit-c{width:110px;height:110px}.rr-port-dot-b{right:calc(50% - 106px)}.rr-port-intro{padding:2.8rem .25rem 2rem}.rr-port-section-heading{margin-left:.2rem;margin-right:.2rem}.rr-port-method{padding:3rem .2rem 0}.rr-port-contact{margin:2.5rem 0 0;padding:1.5rem}}
 @media(prefers-reduced-motion:reduce){.rr-portfolio *{animation:none!important;transition:none!important}}
+
+
+/* Profile portrait in the portfolio hero. */
+.rr-port-portrait{position:absolute;z-index:5;right:10%;top:50%;transform:translateY(-50%);width:clamp(150px,18vw,195px);aspect-ratio:1;border:5px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 16px 50px rgba(0,0,0,.28),0 0 0 10px rgba(133,241,221,.12);overflow:hidden;background:#243b69}
+.rr-port-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.rr-port-visual{opacity:.35}
+@media(max-width:800px){.rr-port-portrait{position:relative;right:auto;top:auto;transform:none;width:155px;grid-row:1;justify-self:center}.rr-port-visual{display:none}.rr-port-hero-copy{grid-row:2}}
