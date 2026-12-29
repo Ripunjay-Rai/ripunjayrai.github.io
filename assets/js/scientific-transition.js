@@ -1,66 +1,50 @@
 (() => {
   "use strict";
-  const overlay = document.querySelector(".rr-page-transition");
-  if (!overlay) return;
   const root = document.documentElement;
-  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const storageKey = "rr-science-nav";
-  const localPath = () => location.pathname + location.search;
-  let pending = false, exitTimer = 0, revealTimer = 0;
-  function reset() {
-    clearTimeout(exitTimer); clearTimeout(revealTimer);
-    pending = false;
-    overlay.classList.remove("is-exiting", "is-entering");
-    root.removeAttribute("data-rr-arrive");
-  }
-  function arrive() {
-    let incoming = false;
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  // Only native navigation events are observed. Clicks, URL history, links and
+  // scrolling remain browser-owned, including external and modified clicks.
+  const order = {publications:1,portfolio:2,cv:3};
+  function index(url) {
+    if (!url) return null;
     try {
-      const state = JSON.parse(sessionStorage.getItem(storageKey) || "null");
-      incoming = !!state && state.path === localPath() && Date.now() - state.time < 15000;
-      if (state) sessionStorage.removeItem(storageKey);
-    } catch (_) {}
-    if (!incoming || motion.matches) { root.removeAttribute("data-rr-arrive"); return; }
-    overlay.classList.add("is-entering");
-    root.removeAttribute("data-rr-arrive");
-    revealTimer = setTimeout(reset, 480);
+      const path = new URL(url, location.href).pathname.replace(/\/$/, "");
+      const last = path.split("/").pop().replace(/\.html?$/, "");
+      return order[last] || 0;
+    } catch (_) { return null; }
   }
-  arrive();
-  function eligible(event, anchor) {
-    if (!anchor || motion.matches || event.defaultPrevented || event.button !== 0 ||
-        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
-        anchor.hasAttribute("download") || anchor.getAttribute("role") === "button" ||
-        (anchor.target && anchor.target.toLowerCase() !== "_self")) return null;
-    const raw = anchor.getAttribute("href");
-    if (!raw || raw.startsWith("#")) return null;
-    let url;
-    try { url = new URL(raw, location.href); } catch (_) { return null; }
-    if (url.origin !== location.origin || !/^https?:$/.test(url.protocol) ||
-        url.pathname === location.pathname || /\.[a-z0-9]+$/i.test(url.pathname) && !/\.html?$/i.test(url.pathname)) return null;
-    return url;
+  function direction(activation) {
+    if (!activation) return;
+    const from = index(activation.from?.url), to = index(activation.entry?.url);
+    if (from !== null && to !== null) root.dataset.rrNavDirection = to < from ? "back" : "forward";
   }
-  document.addEventListener("click", event => {
-    const anchor = event.target instanceof Element ? event.target.closest("a[href]") : null;
-    const url = eligible(event, anchor);
-    if (!url) return;
-    event.preventDefault();
-    // Last clicked internal page wins, including during an existing transition.
-    if (pending) clearTimeout(exitTimer);
-    else {
-      clearTimeout(revealTimer);
-      overlay.classList.remove("is-entering");
-      overlay.classList.add("is-exiting");
-      pending = true;
+  // A hero far outside the viewport should fade in on the destination rather
+  // than fly hundreds of pixels into view. Revert the temporary override.
+  const heroSelector = ".rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-energy-figure,.rr-shape-panel,.author-profile-card.rr-author-science";
+  let hidden = [];
+  function restore() {
+    for (const item of hidden) item.el.style.viewTransitionName = item.old;
+    hidden = [];
+    delete root.dataset.rrNavDirection;
+  }
+  window.addEventListener("pageswap", event => {
+    if (!event.viewTransition) return;
+    if (motion.matches) { event.viewTransition.skipTransition();return; }
+    direction(event.activation);
+    for (const el of document.querySelectorAll(heroSelector)) {
+      const box = el.getBoundingClientRect();
+      if (box.bottom <= 0 || box.top >= innerHeight) {
+        hidden.push({el,old:el.style.viewTransitionName});
+        el.style.viewTransitionName = "none";
+      }
     }
-    exitTimer = setTimeout(() => {
-      try { sessionStorage.setItem(storageKey, JSON.stringify({path:url.pathname+url.search,time:Date.now()})); } catch (_) {}
-      location.assign(url.href);
-    }, 240);
+    event.viewTransition.finished.then(restore,restore);
   });
-  // Returning with browser history must never leave the outgoing overlay on screen.
-  window.addEventListener("pageshow", event => { if (event.persisted) reset(); });
-  window.addEventListener("pagehide", () => { clearTimeout(exitTimer); clearTimeout(revealTimer); });
-  if (motion.addEventListener) motion.addEventListener("change", () => {
-    if (motion.matches && !pending) reset();
+  window.addEventListener("pagereveal", event => {
+    if (!event.viewTransition) return;
+    if (motion.matches) { event.viewTransition.skipTransition();return; }
+    direction(window.navigation?.activation);
+    event.viewTransition.finished.then(restore,restore);
   });
+  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
 })();
