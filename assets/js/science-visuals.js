@@ -173,10 +173,138 @@
     s.dirty=false;
   }
   if(md){initialize();resetButton?.addEventListener("click",()=>initialize());}
+  // Three intentionally illustrative representations of the scientific workflow.
+  const workflow = [
+    {s:scene("rr-dft-canvas",-.65,.55),button:"rr-dft-toggle",label:"electron-density animation",draw:drawDensity},
+    {s:scene("rr-ml-canvas",-.57,.50),button:"rr-ml-toggle",label:"graph animation",draw:drawGraph},
+    {s:scene("rr-search-canvas",-.8,.68),button:"rr-search-toggle",label:"structure-search animation",draw:drawSearch}
+  ].filter(v=>v.s);
+  for(const item of workflow){
+    item.playing=!reduced.matches;item.t=0;
+    const button=document.getElementById(item.button);
+    const syncItem=()=>{
+      if(button){button.textContent=item.playing?"Pause":"Play";button.setAttribute("aria-label",(item.playing?"Pause ":"Play ")+item.label);}
+    };
+    button?.addEventListener("click",()=>{item.playing=!item.playing;syncItem();});
+    reduced.addEventListener?.("change",e=>{if(e.matches){item.playing=false;syncItem();}});
+    item.s.canvas.addEventListener("keydown",e=>{
+      if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+      e.preventDefault();
+      if(e.key==="ArrowLeft")item.s.yaw-=.15;
+      if(e.key==="ArrowRight")item.s.yaw+=.15;
+      if(e.key==="ArrowUp")item.s.pitch=clamp(item.s.pitch-.12,.18,1.30);
+      if(e.key==="ArrowDown")item.s.pitch=clamp(item.s.pitch+.12,.18,1.30);
+      item.s.dirty=true;
+    });
+    syncItem();
+  }
+  function sphere(c,p,r,kind="gold"){
+    const colors=kind==="cyan"?["#efffff","#68f4dc","#1ca7ac","#14526b"]:kind==="violet"?["#fff4ff","#c4b2ff","#9272ed","#402a86"]:["#fff9dd","#ffdd9a","#e7a44f","#80501b"];
+    const g=c.createRadialGradient(p.x-r*.37,p.y-r*.42,.03*r,p.x,p.y,r);
+    colors.forEach((col,i)=>g.addColorStop([0,.25,.64,1][i],col));
+    c.beginPath();c.arc(p.x,p.y,r,0,TAU);c.fillStyle=g;c.fill();c.lineWidth=.65;c.strokeStyle="#ffffff55";c.stroke();
+  }
+  function drawDensity(s,t){
+    const {ctx:c,w,h}=s;c.clearRect(0,0,w,h);
+    const scale=Math.min(w/4.9,h/3.6),project=projector(s,scale,w*.5,h*.52);
+    // Conceptual two-centre envelope (not a DFT orbital or calculated isosurface).
+    // A cyan translucent shell makes the two golden nuclei visible inside.
+    const n=24,m=24,points=[],faces=[];
+    const breath=1+.025*Math.sin(t*2.2);
+    for(let i=0;i<=n;i++){
+      const u=-1+2*i/n,x=1.94*u;
+      const width=Math.sqrt(Math.max(.0001,1-u*u))*(.45+.67*Math.exp(-(((Math.abs(u)-.52)/.36)**2)))*breath;
+      for(let j=0;j<=m;j++){
+        const theta=TAU*j/m;
+        points.push(project(x,width*Math.cos(theta),width*Math.sin(theta)));
+      }
+    }
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){
+      const k=i*(m+1)+j,face=[points[k],points[k+m+1],points[k+m+2],points[k+1]];
+      faces.push({face,d:face.reduce((sum,p)=>sum+p.d,0)/4});
+    }
+    const nuclei=[project(-.94,0,0),project(.94,0,0)];
+    const objects=faces.map(f=>({...f,kind:"shell"})).concat(nuclei.map(p=>({kind:"nucleus",p,d:p.d})));
+    objects.sort((a,b)=>a.d-b.d);
+    for(const o of objects){
+      if(o.kind==="nucleus")sphere(c,o.p,scale*.20);
+      else{
+        const tone=clamp((o.d+2.2)/4.4,0,1);
+        path(c,o.face,"rgba(46,210,207,"+(.075+tone*.085)+")","rgba(113,241,235,.24)",.55);
+      }
+    }
+    // Frame a clean x direction without implying numerical coordinates.
+    const a=project(-2.1,0,0),b=project(2.1,0,0);
+    path(c,[a,b],null,"#d1e7ef32",.7);
+  }
+  const graphNodes=[[0,0,0],[-1.16,.2,.63],[.81,.9,.78],[.2,-1.16,.69],
+    [-.4,1.12,-.66],[1.16,-.3,-.5],[-.88,-.83,-.65],[.14,.05,1.49],[.1,.3,-1.42]];
+  const graphEdges=graphNodes.slice(1).map((_,i)=>[i+1,0]).concat([[1,3],[2,4],[3,5],[4,8],[5,8],[6,1],[6,3],[7,1],[7,2],[7,3]]);
+  function drawGraph(s,t){
+    const {ctx:c,w,h}=s;c.clearRect(0,0,w,h);
+    const scale=Math.min(w/3.65,h/3.35),project=projector(s,scale,w*.5,h*.51);
+    const pts=graphNodes.map(p=>project(...p)),objects=[];
+    graphEdges.forEach(([i,j],idx)=>{
+      const a=pts[i],b=pts[j];objects.push({kind:"edge",a,b,d:(a.d+b.d)/2});
+      const f=(t*.49+idx*.151)%1,p={x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,d:a.d+(b.d-a.d)*f};
+      objects.push({kind:"message",p,d:p.d});
+    });
+    pts.forEach((p,i)=>objects.push({kind:"node",p,i,d:p.d}));
+    objects.sort((a,b)=>a.d-b.d);
+    for(const o of objects){
+      if(o.kind==="edge"){path(c,[o.a,o.b],null,"#a4aeeb6a",1.15);}
+      else if(o.kind==="message"){
+        c.save();c.shadowBlur=10;c.shadowColor="#80fce9";c.beginPath();c.arc(o.p.x,o.p.y,scale*.048,0,TAU);c.fillStyle="#a3fff2";c.fill();c.restore();
+      }else sphere(c,o.p,scale*(o.i===0?.19:.135),o.i===0?"cyan":"violet");
+    }
+  }
+  // Demonstrate three candidate structures descending the same analytic model
+  // potential used in the hero. The two coordinates represent abstract modes.
+  function descent(x,y){
+    const route=[];const e=.0001;
+    for(let i=0;i<75;i++){
+      route.push({x,y,z:.10+(potential(x,y)-lo)/(hi-lo)*1.85+.045});
+      const dx=(potential(x+e,y)-potential(x-e,y))/(2*e);
+      const dy=(potential(x,y+e)-potential(x,y-e))/(2*e);
+      x=clamp(x-.055*dx,-2.08,2.08);y=clamp(y-.055*dy,-2.08,2.08);
+    }
+    return route;
+  }
+  const routes=[descent(-1.95,-1.5),descent(1.8,1.6),descent(-1.6,1.86)];
+  function drawSearch(s,t){
+    const {ctx:c,w,h}=s;c.clearRect(0,0,w,h);
+    const scale=Math.min(w/6.5,h/4.85),project=projector(s,scale,w*.5,h*.62);
+    for(let i=0;i<=6;i++){
+      const a=-2.1+4.2*i/6;
+      path(c,[project(a,-2.1,0),project(a,2.1,0)],null,"#7795bd35",.6);
+      path(c,[project(-2.1,a,0),project(2.1,a,0)],null,"#7795bd35",.6);
+    }
+    const pts=vertices.map(v=>project(v.x,v.y,v.z));
+    const order=cells.map(cell=>({cell,d:cell.ids.reduce((sum,id)=>sum+pts[id].d,0)/4})).sort((a,b)=>a.d-b.d);
+    order.forEach(({cell})=>path(c,cell.ids.map(id=>pts[id]),cell.fill,"#10294b60",.42));
+    const markers=[];
+    const phase=(t%11)/11;
+    for(const route of routes){
+      const idx=Math.min(route.length-1,Math.floor(phase*96));
+      const projected=route.slice(0,idx+1).map(p=>project(p.x,p.y,p.z));
+      if(projected.length>1){path(c,projected,null,"#092744b0",3.1);path(c,projected,null,"#9bfff2",1.4);}
+      markers.push(projected[projected.length-1]);
+    }
+    markers.sort((a,b)=>a.d-b.d).forEach(p=>sphere(c,p,Math.max(3.6,scale*.088)));
+  }
+  function renderWorkflow(delta){
+    for(const item of workflow){
+      const s=item.s;if(!s.visible)continue;
+      if(item.playing&&!s.drag){item.t+=delta;s.yaw+=delta*.18;s.dirty=true;}
+      if(s.dirty){item.draw(s,item.t);s.dirty=false;}
+    }
+  }
+
   let prev=0,lastStats=0;
   function tick(now){
     const delta=prev?Math.min(.05,(now-prev)/1000):0;prev=now;
     if(!document.hidden){
+      renderWorkflow(delta);
       if(surface&&surface.visible){
         if(rotate&&!surface.drag){surface.yaw+=delta*.23;surface.dirty=true;}
         if(surface.dirty)drawSurface(surface);

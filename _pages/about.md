@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=4">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=5">
 
 <div class="rr-home">
   <div class="rr-scroll-progress" aria-hidden="true"><span id="rr-scroll-progress-bar"></span></div>
@@ -122,12 +122,37 @@ redirect_from:
     <div class="rr-section-heading"><span>03</span><h2>How I work</h2></div>
     <p class="rr-section-subtitle">Connecting accurate calculations with scalable atomistic modelling.</p>
     <div class="rr-method-flow">
-      <div class="rr-method-step"><span>01</span><strong>First-principles data</strong><p>Generate reference structures, energies, and forces using DFT.</p></div>
+      <article class="rr-method-step rr-method-dft">
+        <div class="rr-method-title"><span class="rr-method-number">01</span><h3>First-principles data</h3></div>
+        <figure class="rr-method-figure">
+          <div class="rr-canvas-wrap"><canvas id="rr-dft-canvas" class="rr-science-canvas" tabindex="0" role="img" aria-label="Rotatable schematic electron-density envelope around two atomic nuclei. Use arrow keys or drag to rotate.">Schematic electron density around two nuclei.</canvas></div>
+          <figcaption><span>Electron-density model</span><button type="button" class="rr-science-button" id="rr-dft-toggle" aria-label="Pause electron-density animation">Pause</button></figcaption>
+        </figure>
+        <p>Generate reference structures, energies, and forces using density functional theory (DFT).</p>
+        <div class="rr-method-key"><i class="rr-key-cyan"></i> Density envelope <i class="rr-key-gold"></i> Nuclei</div>
+      </article>
       <div class="rr-method-connector" aria-hidden="true">→</div>
-      <div class="rr-method-step"><span>02</span><strong>Machine learning</strong><p>Train and assess models that learn atomic interactions from reference data.</p></div>
+      <article class="rr-method-step rr-method-ml">
+        <div class="rr-method-title"><span class="rr-method-number">02</span><h3>Machine learning</h3></div>
+        <figure class="rr-method-figure">
+          <div class="rr-canvas-wrap"><canvas id="rr-ml-canvas" class="rr-science-canvas" tabindex="0" role="img" aria-label="Rotatable atomic neighbourhood graph with animated message passing among nodes. Use arrow keys or drag to rotate.">Atomic neighbourhood graph and message passing.</canvas></div>
+          <figcaption><span>Atomistic graph network</span><button type="button" class="rr-science-button" id="rr-ml-toggle" aria-label="Pause graph animation">Pause</button></figcaption>
+        </figure>
+        <p>Train and assess models that learn atomic interactions from reference data.</p>
+        <div class="rr-method-key"><i class="rr-key-violet"></i> Neighbours <i class="rr-key-cyan"></i> Messages</div>
+      </article>
       <div class="rr-method-connector" aria-hidden="true">→</div>
-      <div class="rr-method-step"><span>03</span><strong>Atomistic exploration</strong><p>Apply validated models to study structures, stability, and materials behaviour.</p></div>
+      <article class="rr-method-step rr-method-search">
+        <div class="rr-method-title"><span class="rr-method-number">03</span><h3>Atomistic exploration</h3></div>
+        <figure class="rr-method-figure">
+          <div class="rr-canvas-wrap"><canvas id="rr-search-canvas" class="rr-science-canvas" tabindex="0" role="img" aria-label="Rotatable model energy surface with three candidates moving down the energy gradient towards local minima. Use arrow keys or drag to rotate.">Energy landscape with candidate relaxation paths.</canvas></div>
+          <figcaption><span>Structure-search model</span><button type="button" class="rr-science-button" id="rr-search-toggle" aria-label="Pause structure-search animation">Pause</button></figcaption>
+        </figure>
+        <p>Apply validated models to study structures, stability, and materials behaviour.</p>
+        <div class="rr-method-key"><i class="rr-key-gold"></i> Candidates <i class="rr-key-cyan"></i> Relaxation paths</div>
+      </article>
     </div>
+    <p class="rr-method-note">Drag each visual (or use arrow keys) to rotate. Illustrative models, not original research data.</p>
   </section>
 
   <section class="rr-contact-band rr-reveal">
@@ -140,4 +165,4 @@ redirect_from:
 
 <script src="{{ '/assets/js/dynamic-home.js' | relative_url }}?v=3" defer></script>
 
-<script src="{{ '/assets/js/science-visuals.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/assets/js/science-visuals.js' | relative_url }}?v=2" defer></script>
