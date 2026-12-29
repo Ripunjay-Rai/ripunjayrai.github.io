@@ -27,9 +27,11 @@
 .rr-button-primary{background:linear-gradient(110deg,#12bda6,#4e9cf5);color:#fff!important;box-shadow:0 9px 24px rgba(13,190,170,.24)}
 .rr-button-primary:hover{background:linear-gradient(110deg,#0da990,#4287e2);color:#fff!important}
 .rr-button-quiet{border:1px solid rgba(255,255,255,.38);color:#fff!important;background:rgba(255,255,255,.08);backdrop-filter:blur(8px)}
-.rr-social-row{display:flex;gap:1.2rem;flex-wrap:wrap}
-.rr-social-row a{font-size:.8rem;color:rgba(255,255,255,.78);text-decoration:none;border-bottom:1px solid transparent}
-.rr-social-row a:hover{color:#8ff1df;border-color:#8ff1df}
+.rr-social-row{display:flex;gap:.75rem 1.15rem;flex-wrap:wrap;align-items:center}
+.rr-social-row a{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:rgba(255,255,255,.88);text-decoration:none;border-bottom:1px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.rr-social-row a:hover,.rr-social-row a:focus-visible{color:#8ff1df;border-color:#8ff1df}
+.rr-social-icon{font-size:1.1rem;line-height:1;text-align:center;flex:none}
+.rr-social-orcid{color:#b1df55}.rr-social-linkedin{color:#86caff}.rr-social-github{color:#f5f6ff}.rr-social-email{color:#ffd0ad}
 .rr-hero-visual{position:relative;display:grid;place-items:center;min-height:330px}
 .rr-orbit{position:absolute;width:min(290px,75vw);aspect-ratio:1;border:1px solid rgba(144,242,226,.55);border-radius:50%;animation:rr-rotate 24s linear infinite;box-shadow:0 0 40px rgba(71,215,201,.08)}
 .rr-orbit-two{width:min(215px,58vw);border-color:rgba(255,190,145,.5);border-style:dashed;animation-direction:reverse;animation-duration:18s}

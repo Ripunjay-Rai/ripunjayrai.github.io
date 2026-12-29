@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=5">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=6">
 
 <div class="rr-home">
   <div class="rr-scroll-progress" aria-hidden="true"><span id="rr-scroll-progress-bar"></span></div>
@@ -24,10 +24,10 @@ redirect_from:
         <a class="rr-button rr-button-quiet" href="{{ '/cv/' | relative_url }}">View CV</a>
       </div>
       <div class="rr-social-row">
-        <a href="https://orcid.org/0009-0009-6017-8242" target="_blank" rel="noopener noreferrer">ORCID</a>
-        <a href="https://www.linkedin.com/in/ripunjay-rai-5aa950188" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/Ripunjay-Rai" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:riounjayrai1542@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0009-6017-8242" target="_blank" rel="noopener noreferrer"><i class="fab fa-orcid rr-social-icon rr-social-orcid" aria-hidden="true"></i>ORCID</a>
+        <a href="https://www.linkedin.com/in/ripunjay-rai-5aa950188" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin rr-social-icon rr-social-linkedin" aria-hidden="true"></i>LinkedIn</a>
+        <a href="https://github.com/Ripunjay-Rai" target="_blank" rel="noopener noreferrer"><i class="fab fa-github rr-social-icon rr-social-github" aria-hidden="true"></i>GitHub</a>
+        <a href="mailto:riounjayrai1542@gmail.com"><i class="fas fa-envelope rr-social-icon rr-social-email" aria-hidden="true"></i>Email</a>
       </div>
     </div>
     <figure class="rr-hero-visual rr-energy-figure">
