@@ -1,0 +1,41 @@
+/* Application-friendly tools, shared across the academic pages */
+.rr-cv-print-header{display:none}
+.rr-cv-toolbar{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin:0 0 .9rem;font-size:.78rem}
+.rr-application-button,.rr-copy-doi{font:inherit;font-size:.76rem;font-weight:700;cursor:pointer;border:1px solid #7778;border-radius:8px;background:transparent;color:inherit;padding:.55rem .75rem}
+.rr-application-button:hover,.rr-copy-doi:hover{background:#7c86cd20;border-color:#7886c1}
+.rr-application-button:focus-visible,.rr-copy-doi:focus-visible,.rr-publication-tools input:focus-visible,.rr-publication-tools select:focus-visible,.rr-project-details summary:focus-visible{outline:2px solid #656deb;outline-offset:3px}
+.rr-publication-tools{display:flex;align-items:flex-end;gap:.8rem;flex-wrap:wrap;margin:0 0 1.2rem;border:1px solid #8892ba35;background:#8992bb0b;padding:1rem;border-radius:12px}
+.rr-publication-tools label{font-size:.75rem;font-weight:700;margin:0;flex:1;min-width:120px}
+.rr-publication-tools label:first-child{flex:3;min-width:190px}
+.rr-publication-tools input,.rr-publication-tools select{display:block;width:100%;margin:.35rem 0 0;padding:.55rem .7rem;font:inherit;font-weight:400;color:inherit;background:transparent;border:1px solid #8892ba88;border-radius:7px}
+.rr-publication-tools select option{color:#17233d;background:white}
+#rr-pub-status{font-size:.75rem;align-self:center}
+#rr-pub-empty{padding:1.2rem;border:1px dashed #8892ba88;border-radius:12px;text-align:center}
+.rr-pubs [hidden],.rr-cv [hidden]{display:none!important}
+.rr-project-details{margin:1rem 0;padding:.65rem .85rem;border:1px solid #8794b650;border-radius:9px;background:#8794b60c}
+.rr-project-details summary{cursor:pointer;font-weight:700;font-size:.8rem;line-height:1.5}
+.rr-project-details dl{font-size:.77rem;margin:.7rem 0 0;line-height:1.6}
+.rr-project-details dt{font-weight:700;margin:.65rem 0 .15rem}
+.rr-project-details dd{margin:0}
+#cluster-potentials,#education{scroll-margin-top:5rem}
+@media print{
+  @page{size:A4;margin:12mm}
+  html:has(.rr-cv),body:has(.rr-cv){background:#fff!important;color:#000!important;font-size:10pt!important}
+  body:has(.rr-cv) .masthead,body:has(.rr-cv) .sidebar,body:has(.rr-cv) .page__footer,body:has(.rr-cv) .page__title,body:has(.rr-cv) .skip-links,body:has(.rr-cv) .rr-cv-hero,body:has(.rr-cv) .rr-cv-toolbar,body:has(.rr-cv) .rr-cv-contact,body:has(.rr-cv) .rr-cv-footnote{display:none!important}
+  body:has(.rr-cv) #main,body:has(.rr-cv) .archive,.rr-cv{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;float:none!important}
+  .rr-cv-print-header{display:block!important;border-bottom:1px solid #777;padding-bottom:8pt;margin-bottom:12pt}
+  .rr-cv-print-header h1{font-size:22pt!important;margin:0 0 5pt!important}
+  .rr-cv-print-header p{font-size:10pt!important;margin:2pt 0!important}
+  .rr-cv *{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+  .rr-cv *:before,.rr-cv *:after{box-shadow:none!important}
+  .rr-cv-section{margin:0 0 12pt!important;padding:0!important}
+  .rr-cv-heading{margin:0 0 6pt!important;break-after:avoid}
+  .rr-cv-heading>span,.rr-cv-heading p,.rr-cv-icon,.rr-cv-skill-icon,.rr-cv-entry-mark{display:none!important}
+  .rr-cv-heading h2{font-size:14pt!important;margin:0!important}
+  .rr-cv h3{font-size:11pt!important}
+  .rr-cv p,.rr-cv li,.rr-cv a,.rr-cv span{font-size:9pt!important;line-height:1.4!important}
+  .rr-cv-entry,.rr-cv-experience,.rr-cv-publication,.rr-cv-skill-card{break-inside:avoid;border:0!important;border-bottom:1px solid #ddd!important;border-radius:0!important;padding:5pt 0!important;margin:0!important}
+  .rr-cv-timeline,.rr-cv-experience-grid,.rr-cv-publication-list{display:block!important;padding:0!important}
+  .rr-cv-skill-grid,.rr-cv-interest-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5pt!important}
+  .rr-cv a{text-decoration:underline!important}
+}

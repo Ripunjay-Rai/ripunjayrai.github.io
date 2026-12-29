@@ -11,13 +11,16 @@ redirect_from:
 <link rel="stylesheet" href="{{ '/assets/css/cv-vibrant.css' | relative_url }}?v=3">
 
 <link rel="stylesheet" href="{{ '/assets/css/research-motion.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/css/application-tools.css' | relative_url }}?v=1">
 
 <div class="rr-cv">
+  <div class="rr-cv-print-header"><h1>Ripunjay Rai</h1><p>Computational Materials Science · Project Associate, CNMS, JAIN (Deemed-to-be University)</p><p>riounjayrai1542@gmail.com · ORCID: 0009-0009-6017-8242</p><p>ripunjay-rai.github.io/ripunjayrai.github.io/</p></div>
+  <div class="rr-cv-toolbar"><span>Academic CV · print-friendly format</span><button type="button" id="rr-print-cv" class="rr-application-button"><i class="fas fa-print" aria-hidden="true"></i> Print / save as PDF</button></div>
   <section class="rr-cv-hero">
     <div class="rr-cv-hero-copy">
       <span class="rr-cv-kicker"><span class="rr-cv-pulse"></span> CURRICULUM VITAE</span>
       <h1>Research, <em>discovery</em><br>and computation.</h1>
-      <p class="rr-cv-intro">Computational materials science researcher working across first-principles calculations, atomistic modelling and machine-learning interatomic potentials.</p>
+      <p class="rr-cv-intro">Project Associate at CNMS, JAIN (Deemed-to-be University), with research experience in density functional theory, electronic structure and machine-learning interatomic potentials.</p>
       <div class="rr-cv-hero-tags"><span>DFT</span><span>Atomistic Modelling</span><span>Machine Learning</span></div>
     </div>
     <figure class="rr-shape-panel rr-shape-cv">
@@ -26,7 +29,7 @@ redirect_from:
     </figure>
   </section>
 
-  <section class="rr-cv-section">
+  <section class="rr-cv-section" id="education">
     <div class="rr-cv-heading"><span>01</span><div><p>ACADEMIC BACKGROUND</p><h2>Education</h2></div></div>
     <div class="rr-cv-timeline">
       <article class="rr-cv-entry"><span class="rr-cv-entry-mark"></span><div class="rr-cv-entry-top"><h3>M.Sc. in Physics</h3><span class="rr-cv-date">2023 – 2025</span></div><p class="rr-cv-place">Central University of Punjab, Bathinda</p><p>CGPA: 7.95 / 10</p></article>
@@ -71,3 +74,5 @@ redirect_from:
 </div>
 
 <script src="{{ '/assets/js/research-motion.js' | relative_url }}?v=1" defer></script>
+
+<script src="{{ '/assets/js/application-tools.js' | relative_url }}?v=1" defer></script>

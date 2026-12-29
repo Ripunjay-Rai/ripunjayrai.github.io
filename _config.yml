@@ -12,7 +12,7 @@ site_theme               : "default" # The available themes options are "default
 title                    : "Ripunjay Rai"
 title_separator          : "-"
 name                     : "Ripunjay Rai"
-description              : "Computational Physics | DFT & Machine Learning | Molecular Dynamics And Structure Stability | Machine-Learning Interatomic Potentials"   # Update this with a general description of your site, this is the default if not overridden by a page
+description              : "Computational materials science researcher at CNMS, JAIN University | DFT, machine-learning interatomic potentials, electronic structure and atomistic modelling"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : "https://ripunjay-rai.github.io"
 baseurl                  : "/ripunjayrai.github.io"
 repository               : "Ripunjay-Rai/ripunjayrai.github.io"
@@ -25,9 +25,9 @@ author:
   avatar           : "profile.webp"
   name             : "Ripunjay Rai"
   pronouns         :  "He/Him"  
-  bio              : "Computational Physics | DFT & Machine Learning | Molecular Dynamics And Structure Stability | Machine-Learning Interatomic Potentials"
-  location         : "India"
-  employer         : "Central University of Punjab"
+  bio              : "Project Associate | Computational Materials Science | DFT, machine-learning interatomic potentials and atomistic modelling"
+  location         : "Bengaluru, India"
+  employer         : "CNMS, JAIN (Deemed-to-be University)"
   uri              : "https://ripunjay-rai.github.io/ripunjayrai.github.io/"
   email            : "riounjayrai1542@gmail.com" 
 
