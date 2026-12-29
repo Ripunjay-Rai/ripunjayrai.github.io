@@ -1,109 +1,67 @@
 ---
 layout: archive
-title: "CV"
+title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
 redirect_from:
   - /resume
 ---
 
-{% include base_path %}
+<link rel="stylesheet" href="{{ '/assets/css/cv-vibrant.css' | relative_url }}?v=1">
 
-<h1 style="font-size: 26px; color: #1D3557;"> Education </h1>
+<div class="rr-cv">
+  <section class="rr-cv-hero">
+    <div class="rr-cv-hero-copy">
+      <span class="rr-cv-kicker"><span class="rr-cv-pulse"></span> CURRICULUM VITAE</span>
+      <h1>Research, <em>discovery</em><br>and computation.</h1>
+      <p class="rr-cv-intro">Computational materials science researcher working across first-principles calculations, atomistic modelling and machine-learning interatomic potentials.</p>
+      <div class="rr-cv-hero-tags"><span>DFT</span><span>Atomistic Modelling</span><span>Machine Learning</span></div>
+    </div>
+    <div class="rr-cv-orbit-art" aria-hidden="true">
+      <div class="rr-cv-orbit rr-cv-orbit-one"></div><div class="rr-cv-orbit rr-cv-orbit-two"></div><div class="rr-cv-orbit rr-cv-orbit-three"></div>
+      <div class="rr-cv-nucleus">R</div><i class="rr-cv-electron rr-cv-e1"></i><i class="rr-cv-electron rr-cv-e2"></i><i class="rr-cv-electron rr-cv-e3"></i>
+    </div>
+  </section>
 
-* M.Sc. in Physics, *Central University of Punjab, Bathinda*, 2023–2025
-* B.Sc., *Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh*, 2019–2022
-  
+  <section class="rr-cv-section">
+    <div class="rr-cv-heading"><span>01</span><div><p>ACADEMIC BACKGROUND</p><h2>Education</h2></div></div>
+    <div class="rr-cv-timeline">
+      <article class="rr-cv-entry"><span class="rr-cv-entry-mark"></span><div class="rr-cv-entry-top"><h3>M.Sc. in Physics</h3><span class="rr-cv-date">2023 – 2025</span></div><p class="rr-cv-place">Central University of Punjab, Bathinda</p><p>CGPA: 7.95 / 10</p></article>
+      <article class="rr-cv-entry"><span class="rr-cv-entry-mark"></span><div class="rr-cv-entry-top"><h3>B.Sc.</h3><span class="rr-cv-date">2019 – 2022</span></div><p class="rr-cv-place">Deen Dayal Upadhyaya Gorakhpur University, Gorakhpur, Uttar Pradesh</p></article>
+    </div>
+  </section>
 
-<h1 style="font-size: 26px; color: #1D3557;"> Research Experience </h1>
+  <section class="rr-cv-section">
+    <div class="rr-cv-heading"><span>02</span><div><p>RESEARCH JOURNEY</p><h2>Experience</h2></div></div>
+    <div class="rr-cv-experience-grid">
+      <article class="rr-cv-experience rr-cv-featured"><div class="rr-cv-card-top"><span class="rr-cv-icon">⌘</span><span class="rr-cv-label">CURRENT ROLE</span></div><h3>Project Associate</h3><p class="rr-cv-place">Centre for Nano and Material Sciences (CNMS), Jain (Deemed-to-be University), Bengaluru, India</p><p>Working on computational materials science and the development of machine-learning interatomic potentials for metal clusters. Exploring atomistic modelling approaches to understand atomic interactions and structural properties.</p></article>
+      <article class="rr-cv-experience"><div class="rr-cv-card-top"><span class="rr-cv-icon">◈</span><span class="rr-cv-label">MASTER'S DISSERTATION</span></div><h3>Computational Materials Science</h3><p class="rr-cv-place">Central University of Punjab, Bathinda</p><p>Conducted first-principles investigations of two-dimensional transition-metal dichalcogenides for supercapacitor applications using Density Functional Theory (DFT).</p><ul><li>Performed structural optimization and evaluated stability and energetic properties.</li><li>Analysed electronic structures, density of states, charge-density distributions and quantum capacitance.</li><li>Investigated van der Waals heterostructures for energy-storage applications.</li></ul></article>
+    </div>
+  </section>
 
-<h1 style="font-size: 26px; color: #0F766E;"> ▹ Project Associate </h1>
-Centre for Nano and Material Sciences (CNMS), Jain (Deemed-to-be University), Bengaluru, India
+  <section class="rr-cv-section">
+    <div class="rr-cv-heading"><span>03</span><div><p>RESEARCH OUTPUT</p><h2>Publications</h2></div></div>
+    <div class="rr-cv-publication-list">
+      <article class="rr-cv-publication"><span class="rr-cv-pub-no">01</span><div><span class="rr-cv-label">JOURNAL ARTICLE · 2025</span><h3>First-principles exploration of orthorhombic XSe₂ (X = Cu, V, Zr, Ti, Pt) for energy storage devices: Insights into electronic properties, quantum capacitance, and surface charge density.</h3><p><em>Computational Condensed Matter</em>, 2025.</p><a href="https://doi.org/10.1016/j.cocom.2025.e01178" target="_blank" rel="noopener">View published article <span aria-hidden="true">↗</span></a></div></article>
+      <article class="rr-cv-publication"><span class="rr-cv-pub-no">02</span><div><span class="rr-cv-label">MANUSCRIPT · SUBMITTED</span><h3>Quantum Capacitance Enhancement in FeX-CuY monolayers by forming dynamically stable FeX/CuY van der Waals Heterostructures: A First-Principles Investigation.</h3><p>Manuscript submitted.</p></div></article>
+    </div>
+  </section>
 
-Working on computational materials science and the development of machine-learning interatomic potentials for metal clusters.
-Exploring atomistic modeling approaches for understanding atomic interactions and structural properties.
+  <section class="rr-cv-section">
+    <div class="rr-cv-heading"><span>04</span><div><p>TOOLS OF THE TRADE</p><h2>Technical skills</h2></div></div>
+    <div class="rr-cv-skill-grid">
+      <article class="rr-cv-skill-card"><span class="rr-cv-skill-icon">∑</span><h3>Computational physics</h3><div class="rr-cv-chip-list"><span>Density Functional Theory</span><span>Structural optimisation</span><span>Total-energy calculations</span><span>Band structure</span><span>Density of states</span><span>Quantum capacitance</span><span>Charge-density analysis</span><span>ML interatomic potentials</span></div></article>
+      <article class="rr-cv-skill-card"><span class="rr-cv-skill-icon">⌘</span><h3>Scientific software</h3><div class="rr-cv-chip-list"><span>VASP</span><span>Quantum ESPRESSO</span><span>LAMMPS</span><span>CALYPSO</span><span>ASE</span><span>VESTA</span><span>XCrySDen</span><span>XMGrace</span><span>MATLAB</span></div></article>
+      <article class="rr-cv-skill-card"><span class="rr-cv-skill-icon">{ }</span><h3>Programming</h3><div class="rr-cv-chip-list"><span>Python</span><span>C</span><span>C++</span></div></article>
+      <article class="rr-cv-skill-card"><span class="rr-cv-skill-icon">▤</span><h3>Productivity tools</h3><div class="rr-cv-chip-list"><span>Microsoft Word</span><span>Microsoft Excel</span><span>Microsoft PowerPoint</span></div></article>
+    </div>
+  </section>
 
-<h1 style="font-size: 26px; color: #0F766E;"> ▹ M.Sc. Dissertation — Computational Materials Science </h1>
+  <section class="rr-cv-section">
+    <div class="rr-cv-heading"><span>05</span><div><p>QUESTIONS I EXPLORE</p><h2>Research interests</h2></div></div>
+    <div class="rr-cv-interest-grid"><div><b>01</b><span>Machine-learning interatomic potentials and atomistic simulations</span></div><div><b>02</b><span>Computational materials science and first-principles modelling</span></div><div><b>03</b><span>Metal clusters and atomic-scale interactions</span></div><div><b>04</b><span>Two-dimensional materials for energy-storage applications</span></div><div><b>05</b><span>Van der Waals heterostructures and interfacial properties</span></div></div>
+  </section>
 
-*Central University of Punjab, Bathinda*
-
-Conducted first-principles investigations of two-dimensional transition-metal dichalcogenides for supercapacitor applications using Density Functional Theory (DFT).
-Performed structural optimization and investigated the stability and energetic properties of candidate materials.
-
-Analyzed electronic structures, density of states, charge-density distributions, and quantum capacitance.
-Investigated van der Waals heterostructures to understand their electronic and electrochemical properties for energy-storage applications.
-Publications
-
-First-principles exploration of orthorhombic XSe₂ (X = Cu, V, Zr, Ti, Pt) for energy storage devices: Insights into electronic properties, quantum capacitance, and surface charge density.
-
-Computational Condensed Matter, 2025.
-https://doi.org/10.1016/j.cocom.2025.e01178
-
-Quantum Capacitance Enhancement in FeX-CuY monolayers by forming dynamically stable FeX/CuY van der Waals Heterostructures: A First-Principles Investigation.
-Manuscript submitted.
-
-
-<h1 style="font-size: 26px; color: #1D3557;"> Technical Skills </h1>
-
-◆ Computational Physics and Materials Science
-
-◆ Density Functional Theory (DFT)
-
-◆ Structural optimization and total-energy calculations
-
-◆ Electronic band structure and density of states analysis
-
-◆ Quantum capacitance and charge-density analysis
-
-◆ Machine-learning interatomic potential development for metal clusters
-
-
-<h1 style="font-size: 26px; color: #1D3557;"> Scientific Software </h1>
-◆ VASP
-
-◆ Quantum ESPRESSO
-
-◆ Lammps
-
-◆ Calypso
-
-◆ ASE
-
-◆ VESTA
-
-◆ XCrySDen
-
-◆ XMGrace
-
-◆ MATLAB
-
-
-<h1 style="font-size: 26px; color: #1D3557;"> Programming Languages </h1>
-
-◆ C
-
-◆ C++
-
-◆ Python
-
-
-<h1 style="font-size: 26px; color: #1D3557;"> General Software </h1>
-
-◆ Microsoft Word
-
-◆ Microsoft Excel
-
-◆ Microsoft PowerPoint
-
-
-<h1 style="font-size: 26px; color: #1D3557;"> Research Interests </h1>
-
-◆ <em> Machine-learning interatomic potentials and atomistic simulations </em>
-
-◆ <em> Computational materials science and first-principles modeling </em>
-
-◆ <em> Metal clusters and atomic-scale interactions </em>
-
-◆ <em> Two-dimensional materials for energy-storage applications </em>
-
-◆ <em> Van der Waals heterostructures and interfacial properties </em>
+  <section class="rr-cv-contact"><div><span class="rr-cv-kicker">LET'S CONNECT</span><h2>Interested in research collaboration?</h2><p>I'm happy to connect about computational materials science, DFT and machine-learning approaches to materials discovery.</p></div><a href="mailto:riounjayrai1542@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></section>
+  <p class="rr-cv-footnote">Curriculum Vitae · Ripunjay Rai</p>
+</div>
