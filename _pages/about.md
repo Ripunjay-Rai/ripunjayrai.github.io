@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=3">
 
 <div class="rr-home">
   <div class="rr-scroll-progress" aria-hidden="true"><span id="rr-scroll-progress-bar"></span></div>
@@ -120,4 +120,4 @@ redirect_from:
   <footer class="rr-home-footer"><span>© <span id="rr-current-year"></span> Ripunjay Rai</span><a href="#top">Back to top ↑</a></footer>
 </div>
 
-<script src="{{ '/assets/js/dynamic-home.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/dynamic-home.js' | relative_url }}?v=3" defer></script>
