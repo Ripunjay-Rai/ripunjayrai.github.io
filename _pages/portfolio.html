@@ -3,9 +3,12 @@ layout: archive
 title: "Research Portfolio"
 permalink: /portfolio/
 author_profile: true
+rr_science_theme: port
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/portfolio-vibrant.css' | relative_url }}?v=3">
+
+<link rel="stylesheet" href="{{ '/assets/css/research-motion.css' | relative_url }}?v=1">
 
 <div class="rr-portfolio">
   <section class="rr-port-hero">
@@ -15,8 +18,10 @@ author_profile: true
       <p>Exploring materials and atomic-scale phenomena through first-principles calculations, atomistic modelling and machine-learning approaches.</p>
       <div class="rr-port-tags"><span>Density Functional Theory</span><span>Atomistic Modelling</span><span>Machine Learning</span></div>
     </div>
-    <div class="rr-profile-portrait rr-port-portrait"><img src="{{ '/images/profile.webp' | relative_url }}" alt="Portrait of Ripunjay Rai" loading="eager"></div>
-    <div class="rr-port-visual" aria-hidden="true"><div class="rr-port-orbit rr-port-orbit-a"></div><div class="rr-port-orbit rr-port-orbit-b"></div><div class="rr-port-orbit rr-port-orbit-c"></div><span class="rr-port-core">DFT</span><i class="rr-port-dot rr-port-dot-a"></i><i class="rr-port-dot rr-port-dot-b"></i><i class="rr-port-dot rr-port-dot-c"></i><span class="rr-port-visual-caption">COMPUTE · UNDERSTAND · DISCOVER</span></div>
+    <figure class="rr-shape-panel rr-shape-port">
+      <div class="rr-shape-canvas"><canvas data-rr-shape="port" tabindex="0" role="img" aria-label="Rotating illustrative 13-atom cluster. Drag or use the arrow keys to rotate.">Rotating illustrative 13-atom cluster.</canvas></div>
+      <figcaption><div><strong>Metal cluster</strong><span>Illustrative model · drag to rotate</span></div><button type="button" class="rr-shape-toggle" aria-label="Pause metal cluster rotation">Pause</button></figcaption>
+    </figure>
   </section>
 
   <section class="rr-port-intro">
@@ -41,3 +46,5 @@ author_profile: true
 
   <section class="rr-port-contact"><div><span class="rr-port-kicker">LET'S CONNECT</span><h2>Ideas become insight through collaboration.</h2><p>Interested in computational materials science, first-principles simulations or machine-learning approaches to materials discovery?</p></div><a href="mailto:riounjayrai1542@gmail.com">Get in touch <span>↗</span></a></section>
 </div>
+
+<script src="{{ '/assets/js/research-motion.js' | relative_url }}?v=1" defer></script>

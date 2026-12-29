@@ -3,11 +3,14 @@ layout: archive
 title: "Curriculum Vitae"
 permalink: /cv/
 author_profile: true
+rr_science_theme: cv
 redirect_from:
   - /resume
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/cv-vibrant.css' | relative_url }}?v=3">
+
+<link rel="stylesheet" href="{{ '/assets/css/research-motion.css' | relative_url }}?v=1">
 
 <div class="rr-cv">
   <section class="rr-cv-hero">
@@ -17,11 +20,10 @@ redirect_from:
       <p class="rr-cv-intro">Computational materials science researcher working across first-principles calculations, atomistic modelling and machine-learning interatomic potentials.</p>
       <div class="rr-cv-hero-tags"><span>DFT</span><span>Atomistic Modelling</span><span>Machine Learning</span></div>
     </div>
-    <div class="rr-profile-portrait rr-cv-portrait"><img src="{{ '/images/profile.webp' | relative_url }}" alt="Portrait of Ripunjay Rai" loading="eager"></div>
-    <div class="rr-cv-orbit-art" aria-hidden="true">
-      <div class="rr-cv-orbit rr-cv-orbit-one"></div><div class="rr-cv-orbit rr-cv-orbit-two"></div><div class="rr-cv-orbit rr-cv-orbit-three"></div>
-      <div class="rr-cv-nucleus">R</div><i class="rr-cv-electron rr-cv-e1"></i><i class="rr-cv-electron rr-cv-e2"></i><i class="rr-cv-electron rr-cv-e3"></i>
-    </div>
+    <figure class="rr-shape-panel rr-shape-cv">
+      <div class="rr-shape-canvas"><canvas data-rr-shape="cv" tabindex="0" role="img" aria-label="Rotating symmetric octahedral atomic geometry. Drag or use the arrow keys to rotate.">Rotating symmetric octahedral atomic geometry.</canvas></div>
+      <figcaption><div><strong>Atomic symmetry</strong><span>Illustrative model · drag to rotate</span></div><button type="button" class="rr-shape-toggle" aria-label="Pause atomic symmetry rotation">Pause</button></figcaption>
+    </figure>
   </section>
 
   <section class="rr-cv-section">
@@ -67,3 +69,5 @@ redirect_from:
   <section class="rr-cv-contact"><div><span class="rr-cv-kicker">LET'S CONNECT</span><h2>Interested in research collaboration?</h2><p>I'm happy to connect about computational materials science, DFT and machine-learning approaches to materials discovery.</p></div><a href="mailto:riounjayrai1542@gmail.com">Get in touch <span aria-hidden="true">↗</span></a></section>
   <p class="rr-cv-footnote">Curriculum Vitae · Ripunjay Rai</p>
 </div>
+
+<script src="{{ '/assets/js/research-motion.js' | relative_url }}?v=1" defer></script>
