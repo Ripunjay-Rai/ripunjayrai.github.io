@@ -54,3 +54,11 @@
 @media(max-width:720px){.rr-pubs-art{right:-105px;opacity:.38}.rr-pubs-hero-copy{max-width:100%}.rr-pubs-footer{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.rr-pubs-hero{min-height:330px;padding:1.7rem 1.3rem}.rr-pubs-art{right:-145px;top:65%;transform:translateY(-50%) scale(.8)}.rr-pub-card{grid-template-columns:38px minmax(0,1fr);gap:.75rem;padding:1.1rem}.rr-pub-index{width:36px;height:36px;border-radius:11px;font-size:.75rem}.rr-pub-card h3{font-size:.9rem}.rr-pubs-heading{align-items:flex-start;flex-direction:column}.rr-pubs-footer{padding:1.45rem}}
 @media(prefers-reduced-motion:reduce){.rr-pubs *{animation:none!important;transition:none!important}}
+
+
+/* Profile portrait in the publications hero. */
+.rr-pubs-hero-copy{max-width:min(660px,72%)}
+.rr-pubs-portrait{position:absolute;z-index:5;right:8%;top:50%;transform:translateY(-50%);width:clamp(145px,19vw,205px);aspect-ratio:1;border:5px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 16px 50px rgba(0,0,0,.28),0 0 0 10px rgba(133,241,221,.12);overflow:hidden;background:#243b69}
+.rr-pubs-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.rr-pubs-art{opacity:.38}
+@media(max-width:720px){.rr-pubs-hero{flex-direction:column;align-items:flex-start;gap:1.75rem}.rr-pubs-hero-copy{max-width:100%}.rr-pubs-portrait{position:relative;right:auto;top:auto;transform:none;width:145px;align-self:center}.rr-pubs-art{opacity:.16}}
