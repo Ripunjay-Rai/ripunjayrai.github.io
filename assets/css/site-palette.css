@@ -1,0 +1,38 @@
+/* Shared visual identity for the academic site. Scientific data scales remain independent. */
+:root {
+  --rr-brand-navy:#17264c;
+  --rr-brand-indigo:#343078;
+  --rr-brand-violet:#5947bd;
+  --rr-brand-mint:#80f0dc;
+  --rr-brand-lilac:#b0a3ff;
+  --rr-brand-peach:#ffbd91;
+  --rr-brand-gradient:linear-gradient(125deg,var(--rr-brand-navy) 0%,var(--rr-brand-indigo) 53%,var(--rr-brand-violet) 100%);
+  --rr-brand-hero:radial-gradient(circle at 82% 18%,rgba(32,205,190,.36),transparent 27%),radial-gradient(circle at 8% 100%,rgba(255,139,114,.20),transparent 35%),var(--rr-brand-gradient);
+  --rr-brand-highlight:linear-gradient(90deg,var(--rr-brand-mint),var(--rr-brand-peach));
+  --rr-brand-edge:linear-gradient(90deg,var(--rr-brand-mint),var(--rr-brand-lilac),var(--rr-brand-peach),var(--rr-brand-mint));
+  --rr-brand-action:linear-gradient(110deg,#08776e,#5043b5);
+  --rr-brand-action-hover:linear-gradient(110deg,#06665e,#44369e);
+  --rr-brand-icon:linear-gradient(135deg,#dff9f3,#ebe8ff);
+  --rr-brand-stripe:linear-gradient(135deg,#10b9a4,#6558e8);
+  --rr-brand-panel:linear-gradient(145deg,#1a2a47,#10182f);
+  --rr-brand-canvas:radial-gradient(ellipse at 50% 42%,#263e60,#0b1429 76%);
+  --rr-brand-sidebar:linear-gradient(150deg,#17264c,#343078);
+  --rr-ui-ink:#17233d;
+  --rr-ui-muted:#5b6780;
+  --rr-ui-accent:#5549c8;
+  --rr-ui-teal:#08786d;
+  --rr-ui-border:#e2e6f2;
+  --rr-ui-panel:#f5f6ff;
+  --rr-ui-white:#fff;
+  --rr-ui-soft:#eeedff;
+}
+[data-theme="dark"] {
+  --rr-ui-ink:#f0f3ff;
+  --rr-ui-muted:#b8c2d9;
+  --rr-ui-accent:#b0a3ff;
+  --rr-ui-teal:#80f0dc;
+  --rr-ui-border:#34405c;
+  --rr-ui-panel:#202943;
+  --rr-ui-white:#182238;
+  --rr-ui-soft:#302e55;
+}

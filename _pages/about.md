@@ -9,7 +9,7 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=7">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=8">
 
 <div class="rr-home">
   <div class="rr-scroll-progress" aria-hidden="true"><span id="rr-scroll-progress-bar"></span></div>

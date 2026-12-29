@@ -1,6 +1,6 @@
 /* Force-load vibrant navigation styling after the theme stylesheet */
 .masthead {
-  background: linear-gradient(105deg, #17264c 0%, #343078 52%, #176e79 100%) !important;
+  background: var(--rr-brand-gradient) !important;
   box-shadow: 0 7px 24px rgba(26,35,82,.18) !important;
   isolation: isolate;
 }
@@ -16,7 +16,7 @@
 }
 .masthead::after {
   height: 2px !important;
-  background: linear-gradient(90deg,#80f0dc,#a99bff,#ffc08f,#80f0dc) !important;
+  background: var(--rr-brand-edge) !important;
   background-size: 220% 100%;
   animation: rr-nav-edge 8s linear infinite;
 }
@@ -44,7 +44,7 @@
 .masthead .greedy-nav .visible-links a::before {
   height: 2px !important;
   border-radius: 99px;
-  background: linear-gradient(90deg,#83f0dc,#ffc08f) !important;
+  background: var(--rr-brand-highlight) !important;
   transform-origin: center;
 }
 .masthead .greedy-nav .visible-links a:hover {
