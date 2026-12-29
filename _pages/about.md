@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=3">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=4">
 
 <div class="rr-home">
   <div class="rr-scroll-progress" aria-hidden="true"><span id="rr-scroll-progress-bar"></span></div>
@@ -30,14 +30,32 @@ redirect_from:
         <a href="mailto:riounjayrai1542@gmail.com">Email</a>
       </div>
     </div>
-    <div class="rr-hero-visual">
-      <div class="rr-orbit rr-orbit-one"></div>
-      <div class="rr-orbit rr-orbit-two"></div>
-      <div class="rr-atom-core"><span>R</span></div>
-      <span class="rr-atom rr-atom-a"></span>
-      <span class="rr-atom rr-atom-b"></span>
-      <span class="rr-atom rr-atom-c"></span>
-      <div class="rr-visual-caption"><span>01 / RESEARCH PROFILE</span><span>DFT · ML · ATOMISTICS</span></div>
+    <figure class="rr-hero-visual rr-energy-figure">
+      <div class="rr-science-title"><div><h2>Potential-energy landscape</h2><p>Explore a model of competing energy minima.</p></div><span class="rr-live-dot" aria-hidden="true"></span></div>
+      <div class="rr-canvas-wrap">
+        <canvas id="rr-energy-canvas" class="rr-science-canvas" aria-label="Three-dimensional illustrative energy landscape with multiple basins. Drag to rotate." role="img">A model potential-energy surface with multiple energy minima.</canvas>
+      </div>
+      <div class="rr-energy-key"><span>Lower E</span><span class="rr-energy-gradient" aria-hidden="true"></span><span>Higher E</span></div>
+      <figcaption class="rr-science-bottom"><span>Model surface · arbitrary units</span><button type="button" class="rr-science-button" id="rr-energy-toggle" aria-label="Pause surface rotation">Pause rotation</button></figcaption>
+    </figure>
+  </section>
+
+  <section class="rr-section rr-simulation-section" aria-labelledby="rr-md-heading">
+    <div class="rr-simulation-card">
+      <figure class="rr-md-figure">
+        <div class="rr-science-title"><div><h3>13-particle cluster</h3><p>Lennard–Jones molecular dynamics</p></div><span class="rr-live-dot" aria-hidden="true"></span></div>
+        <div class="rr-canvas-wrap"><canvas id="rr-md-canvas" class="rr-science-canvas" aria-label="Interactive three-dimensional cluster of thirteen particles evolving under a Lennard-Jones potential. Drag to rotate." role="img">A three-dimensional molecular dynamics cluster visualization.</canvas></div>
+        <div class="rr-md-stats"><div><span>Step</span><strong id="rr-md-step">0</strong></div><div><span>Potential U*</span><strong id="rr-md-energy">—</strong></div><div><span>Kinetic T*</span><strong id="rr-md-temp">—</strong></div></div>
+        <figcaption class="rr-science-bottom"><span>Drag to rotate · reduced units</span><span class="rr-md-controls"><button type="button" class="rr-science-button" id="rr-md-toggle">Pause</button><button type="button" class="rr-science-button" id="rr-md-reset">Reset</button></span></figcaption>
+      </figure>
+      <div class="rr-md-copy">
+        <span class="rr-md-kicker">ATOMIC-SCALE DYNAMICS</span>
+        <h2 id="rr-md-heading">From energy landscapes to atomic motion.</h2>
+        <p>Potential-energy minima reveal stable configurations. Molecular dynamics follows how atoms move under interatomic forces, offering a complementary view of structural stability and finite-temperature behaviour.</p>
+        <p>Run this miniature simulation to see particles evolve using velocity Verlet integration. It is an illustrative Lennard–Jones model, not a calculated metal-cluster trajectory or a research result.</p>
+        <label class="rr-speed-label" for="rr-md-speed">Playback speed <select id="rr-md-speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        <a class="rr-simulation-link" href="{{ '/portfolio/' | relative_url }}">Explore my atomistic research <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </section>
 
@@ -121,3 +139,5 @@ redirect_from:
 </div>
 
 <script src="{{ '/assets/js/dynamic-home.js' | relative_url }}?v=3" defer></script>
+
+<script src="{{ '/assets/js/science-visuals.js' | relative_url }}?v=1" defer></script>
