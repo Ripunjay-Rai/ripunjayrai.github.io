@@ -1,0 +1,95 @@
+/* Vibrant animated academic-site masthead */
+.masthead {
+  background: linear-gradient(105deg, #17264c 0%, #343078 52%, #176e79 100%) !important;
+  box-shadow: 0 7px 24px rgba(26, 35, 82, .16);
+  isolation: isolate;
+}
+.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.10) 48%, transparent 72%);
+  background-size: 220% 100%;
+  animation: masthead-shimmer 11s ease-in-out infinite;
+}
+.masthead::after {
+  height: 2px;
+  background: linear-gradient(90deg, #80f0dc, #a99bff, #ffc08f, #80f0dc);
+  background-size: 220% 100%;
+  animation: masthead-edge 9s linear infinite;
+}
+.masthead__inner-wrap {
+  padding-top: .65em;
+  padding-bottom: .65em;
+}
+.masthead .greedy-nav,
+.masthead .greedy-nav .visible-links,
+.masthead .greedy-nav .visible-links li,
+.masthead .greedy-nav .visible-links a,
+.masthead .masthead__menu-item {
+  background: transparent !important;
+}
+.masthead .greedy-nav a,
+.masthead .greedy-nav .visible-links a {
+  color: rgba(255,255,255,.86) !important;
+  font-size: .88rem;
+  font-weight: 650;
+  transition: color .22s ease, transform .22s ease, text-shadow .22s ease;
+}
+.masthead .greedy-nav .visible-links li:first-child a {
+  color: #fff !important;
+  font-size: 1.02rem;
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+.masthead .greedy-nav .visible-links a::before {
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #83f0dc, #ffc08f);
+  transform-origin: center;
+}
+.masthead .greedy-nav .visible-links a:hover {
+  color: #fff !important;
+  transform: translateY(-2px);
+  text-shadow: 0 0 16px rgba(143, 242, 224, .35);
+}
+.masthead .masthead__menu-item.selected a {
+  color: #fff !important;
+  border-bottom: 2px solid #8df0dd !important;
+  text-shadow: 0 0 13px rgba(141,240,221,.25);
+}
+.masthead .greedy-nav button {
+  color: #fff !important;
+  background: transparent !important;
+}
+.masthead .greedy-nav .hidden-links {
+  background: #252d61 !important;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 12px;
+  box-shadow: 0 14px 34px rgba(12,18,48,.28);
+}
+.masthead .greedy-nav .hidden-links li,
+.masthead .greedy-nav .hidden-links a {
+  background: transparent !important;
+  color: #fff !important;
+}
+.masthead .greedy-nav .hidden-links a:hover {
+  background: rgba(255,255,255,.1) !important;
+}
+@keyframes masthead-shimmer {
+  0%, 100% { background-position: 120% 0; }
+  50% { background-position: -120% 0; }
+}
+@keyframes masthead-edge {
+  to { background-position: 220% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .masthead::before, .masthead::after { animation: none !important; }
+  .masthead .greedy-nav a { transition: none !important; }
+}
+@media (max-width: 600px) {
+  .masthead__inner-wrap { padding-left: .8rem; padding-right: .8rem; }
+  .masthead .greedy-nav a { font-size: .84rem; }
+}
