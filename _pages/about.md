@@ -9,9 +9,10 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=8">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=9">
 
 <div class="rr-home">
+  <canvas class="rr-home-backdrop" aria-hidden="true"></canvas>
   <div class="rr-scroll-progress" aria-hidden="true"><span id="rr-scroll-progress-bar"></span></div>
 
   <section class="rr-hero">
@@ -208,3 +209,5 @@ redirect_from:
 <script src="{{ '/assets/js/dynamic-home.js' | relative_url }}?v=3" defer></script>
 
 <script src="{{ '/assets/js/science-visuals.js' | relative_url }}?v=2" defer></script>
+
+<script src="{{ '/assets/js/home-science-background.js' | relative_url }}?v=1" defer></script>

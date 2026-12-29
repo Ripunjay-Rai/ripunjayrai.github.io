@@ -189,3 +189,23 @@
 .rr-question-grid article{border-top:3px solid var(--rr-accent);background:linear-gradient(155deg,var(--rr-panel),var(--rr-white))}
 @media(max-width:850px){.rr-hero-copy{grid-row:1}.rr-evidence-strip,.rr-paper-grid,.rr-question-grid{grid-template-columns:1fr}.rr-project-spotlight{grid-template-columns:1fr}.rr-evidence-strip{gap:.5rem}.rr-evidence-strip a{padding:.8rem 1rem}}
 @media(prefers-reduced-motion:reduce){.rr-evidence-strip a{transition:none}}
+
+
+/* Homepage-only scientific atmosphere. No background imagery is research data. */
+body:has(.rr-home){
+  background:radial-gradient(ellipse at 8% 24%,#e1f6f2 0,transparent 42%),radial-gradient(ellipse at 93% 47%,#ece9ff 0,transparent 48%),linear-gradient(145deg,#f6fafc,#f7f5ff 58%,#eff9f8) fixed!important;
+}
+[data-theme="dark"] body:has(.rr-home){
+  background:radial-gradient(ellipse at 6% 26%,#183a42 0,transparent 44%),radial-gradient(ellipse at 94% 60%,#30274d 0,transparent 50%),linear-gradient(142deg,#121c30,#17243d 60%,#142b35) fixed!important;
+}
+.rr-home{--rr-glass:rgba(255,255,255,.77);--rr-glass-strong:rgba(255,255,255,.88);--rr-glass-panel:rgba(245,247,255,.75)}
+[data-theme="dark"] .rr-home{--rr-glass:rgba(24,34,56,.82);--rr-glass-strong:rgba(24,34,56,.94);--rr-glass-panel:rgba(32,41,67,.83)}
+.rr-home-backdrop{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;opacity:.55;user-select:none}
+[data-theme="dark"] .rr-home-backdrop{opacity:.36}
+.rr-home :is(.rr-evidence-strip a,.rr-research-card,.rr-paper-card){background:var(--rr-glass);box-shadow:0 8px 24px rgba(39,54,102,.055)}
+.rr-home :is(.rr-fact-card,.rr-project-spotlight,.rr-question-grid article,.rr-method-step,.rr-simulation-card){background:linear-gradient(145deg,var(--rr-glass-panel),var(--rr-glass-strong))}
+.rr-home :is(.rr-project-pipeline>div,.rr-filter,.rr-speed-label select){background:var(--rr-glass-strong)}
+.rr-home .rr-filter:hover,.rr-home .rr-filter.is-active{background:var(--rr-brand-action);color:#fff}
+.rr-home .rr-about-grid>div{background:var(--rr-glass);border:1px solid var(--rr-border);border-radius:18px;padding:clamp(1.1rem,2.5vw,1.65rem)}
+.rr-home .rr-about-grid>div p:last-child{margin-bottom:0}
+@media(max-width:640px){.rr-home-backdrop{opacity:.36}[data-theme="dark"] .rr-home-backdrop{opacity:.25}.rr-home{--rr-glass:rgba(255,255,255,.86)}[data-theme="dark"] .rr-home{--rr-glass:rgba(24,34,56,.91)}}
