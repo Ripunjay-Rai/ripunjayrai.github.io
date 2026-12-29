@@ -1,6 +1,7 @@
 ---
 permalink: /
 title: "Ripunjay Rai | Computational Materials Science"
+layout: landing
 author_profile: false
 redirect_from:
   - /about/
