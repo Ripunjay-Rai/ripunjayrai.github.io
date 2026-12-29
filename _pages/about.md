@@ -9,7 +9,9 @@ redirect_from:
   - /about.html
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=9">
+<link rel="stylesheet" href="{{ '/assets/css/dynamic-home.css' | relative_url }}?v=10">
+
+<link rel="stylesheet" href="{{ '/assets/css/science-background.css' | relative_url }}?v=1">
 
 <div class="rr-home">
   <canvas class="rr-home-backdrop" aria-hidden="true"></canvas>

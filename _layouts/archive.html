@@ -13,6 +13,9 @@ layout: default
 {% endif %}
 
 <div id="main" role="main">
+  {% if page.rr_science_theme %}
+    <canvas class="rr-home-backdrop" aria-hidden="true"></canvas>
+  {% endif %}
   {% include sidebar.html %}
 
   <div class="archive">
@@ -22,3 +25,8 @@ layout: default
     {{ content }}
   </div>
 </div>
+
+{% if page.rr_science_theme %}
+  <link rel="stylesheet" href="{{ '/assets/css/science-background.css' | relative_url }}?v=1">
+  <script src="{{ '/assets/js/home-science-background.js' | relative_url }}?v=1" defer></script>
+{% endif %}
