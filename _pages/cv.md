@@ -7,7 +7,7 @@ redirect_from:
   - /resume
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/cv-vibrant.css' | relative_url }}?v=1">
+<link rel="stylesheet" href="{{ '/assets/css/cv-vibrant.css' | relative_url }}?v=2">
 
 <div class="rr-cv">
   <section class="rr-cv-hero">
