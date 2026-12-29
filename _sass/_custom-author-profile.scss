@@ -1,0 +1,21 @@
+/* Vibrant author sidebar card — shared by CV and Publications */
+.author-profile-card{position:relative;margin:0 0 2rem;padding:1.15rem .95rem 1.1rem;border:1px solid rgba(112,105,220,.2);border-radius:20px;background:linear-gradient(155deg,rgba(91,83,198,.09),rgba(21,169,151,.07) 60%,rgba(255,176,125,.08));box-shadow:0 12px 30px rgba(39,47,95,.07);overflow:hidden}
+.author-profile-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#6559dc,#16b6a2,#f3a36d)}
+.author-profile-card .author__avatar{position:relative;margin:0 auto 1rem;text-align:center}
+.author-profile-card .author__avatar img{width:150px;height:150px;max-width:70%;object-fit:cover;border-radius:50%;border:5px solid rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(102,89,223,.22),0 12px 28px rgba(35,45,91,.2);transition:transform .3s ease,box-shadow .3s ease}
+.author-profile-card .author__avatar img:hover{transform:scale(1.035);box-shadow:0 0 0 6px rgba(19,169,151,.3),0 15px 32px rgba(35,45,91,.24)}
+.author-profile-card .author__content{text-align:center}
+.author-profile-card .author__name{margin:.35rem 0 .15rem;font-size:1.3rem;font-weight:850;letter-spacing:-.035em;color:var(--global-text-color)}
+.author-profile-card .author__pronouns{margin:.1rem 0 .7rem;font-size:.7rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#6c61cf}
+.author-profile-card .author__bio{margin:.65rem auto 1rem;max-width:270px;font-size:.78rem;line-height:1.7;color:var(--global-text-color);opacity:.83}
+.author-profile-card .author__urls-wrapper{margin-top:.8rem}
+.author-profile-card .author__urls-wrapper>.btn{display:block;width:100%;border:0;border-radius:10px;background:linear-gradient(100deg,#6258d8,#159f9b);color:white!important;font-weight:800;box-shadow:0 6px 16px rgba(89,83,194,.2);transition:transform .2s,box-shadow .2s}
+.author-profile-card .author__urls-wrapper>.btn:hover{transform:translateY(-2px);box-shadow:0 9px 20px rgba(89,83,194,.27)}
+.author-profile-card .author__urls{margin:.8rem 0 0!important;padding:.3rem .2rem!important;border:0!important;background:transparent!important}
+.author-profile-card .author__urls li{margin:.18rem 0!important;padding:.38rem .45rem!important;border-radius:8px;font-size:.76rem;line-height:1.4;overflow-wrap:anywhere;transition:background .2s,transform .2s}
+.author-profile-card .author__urls li:hover{background:rgba(101,89,220,.09);transform:translateX(3px)}
+.author-profile-card .author__urls a{display:inline-flex;align-items:center;gap:.35rem;color:var(--global-link-color)!important;text-decoration:none!important;font-weight:650}
+.author-profile-card .author__urls a:hover{color:#159f9b!important}
+.author-profile-card .author__urls i{color:#6d61d6}
+@media(max-width:1024px){.author-profile-card{padding:1rem .8rem}.author-profile-card .author__avatar img{width:125px;height:125px}}
+@media(prefers-reduced-motion:reduce){.author-profile-card *{transition:none!important}}
