@@ -39,3 +39,9 @@
   .rr-cv-skill-grid,.rr-cv-interest-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5pt!important}
   .rr-cv a{text-decoration:underline!important}
 }
+
+/* Match the academic CV download action to the site's shared visual identity. */
+.rr-cv-toolbar-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.rr-cv-toolbar-actions .rr-cv-download{display:inline-flex;align-items:center;gap:.45rem;text-decoration:none;background:var(--rr-brand-action);border-color:transparent;color:#fff;box-shadow:0 4px 12px #303b6520}
+.rr-cv-toolbar-actions .rr-cv-download:hover{background:var(--rr-brand-action-hover);color:#fff;text-decoration:none;border-color:transparent}
+@media(max-width:420px){.rr-cv-toolbar-actions{width:100%}.rr-cv-toolbar-actions .rr-application-button{flex:1;text-align:center;justify-content:center}}
