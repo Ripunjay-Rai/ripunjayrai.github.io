@@ -86,3 +86,18 @@
   .masthead__inner-wrap { padding-left: .8rem !important; padding-right: .8rem !important; }
   .masthead .greedy-nav a { font-size: .84rem; }
 }
+
+/* Anchor the site name to the left and navigation to the right.
+   Preserve the greedy menu's intrinsic-width measurement and mobile overflow. */
+@media (min-width: 640px) {
+  .masthead .greedy-nav .visible-links { margin-left: auto; }
+  .masthead .greedy-nav .visible-links > .masthead__menu-item--lg {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    padding-right: 0;
+    white-space: nowrap;
+  }
+  .masthead .greedy-nav .visible-links > .masthead__menu-item--lg a { margin-right: 0; }
+}

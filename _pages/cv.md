@@ -2,7 +2,8 @@
 layout: archive
 title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
+author_profile: false
+rr_full_width: true
 rr_science_theme: cv
 redirect_from:
   - /resume

@@ -33,3 +33,14 @@ body:has(.rr-home-backdrop){
 
 }
 @media print{.rr-home-backdrop{display:none!important}}
+
+/* Center the three profile-free academic archives without reserving a sidebar column. */
+#main.rr-archive-wide > .archive {
+  box-sizing: border-box;
+  float: none;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto 2em;
+  padding: 0;
+}
+#main.rr-archive-wide .rr-portfolio { max-width: none; }
