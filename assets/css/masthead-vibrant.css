@@ -89,7 +89,7 @@
 
 /* Anchor the site name to the left and navigation to the right.
    Preserve the greedy menu's intrinsic-width measurement and mobile overflow. */
-@media (min-width: 640px) {
+@media (min-width: 720px) {
   .masthead .greedy-nav .visible-links { margin-left: auto; }
   .masthead .greedy-nav .visible-links > .masthead__menu-item--lg {
     position: absolute;
@@ -101,3 +101,34 @@
   }
   .masthead .greedy-nav .visible-links > .masthead__menu-item--lg a { margin-right: 0; }
 }
+
+/* Compact portrait mark: keep the site name as the accessible home-link label. */
+.masthead .greedy-nav .visible-links .rr-nav-brand{
+  display:flex;align-items:center;gap:.55rem;padding:.2rem 0;white-space:nowrap
+}
+.rr-nav-brand-avatar{
+  display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;
+  box-sizing:border-box;padding:2px;border-radius:50%;
+  background:var(--rr-brand-highlight);
+  box-shadow:0 0 0 2px rgba(255,255,255,.12),0 4px 12px rgba(12,21,48,.3);
+  transition:box-shadow .22s ease
+}
+.rr-nav-brand-avatar img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%;
+  border-radius:50%;margin:0;max-width:none
+}
+.rr-nav-brand:hover .rr-nav-brand-avatar{
+  box-shadow:0 0 0 3px rgba(128,240,220,.25),0 4px 16px rgba(128,240,220,.27)
+}
+.rr-nav-brand-name{white-space:nowrap}
+.masthead .greedy-nav .visible-links{height:46px}
+.masthead .greedy-nav .visible-links > .masthead__menu-item--lg{padding-right:.7rem}
+@media(min-width:720px){
+  .masthead .greedy-nav .visible-links > .masthead__menu-item--lg{padding-right:0}
+}
+@media(max-width:600px){
+  .rr-nav-brand-avatar{width:32px;height:32px}
+  .masthead .greedy-nav .visible-links .rr-nav-brand{gap:.45rem}
+  .masthead .greedy-nav .visible-links li:first-child a{font-size:.94rem}
+}
+@media(prefers-reduced-motion:reduce){.rr-nav-brand-avatar{transition:none}}
