@@ -7,14 +7,7 @@
         <ul class="visible-links">
           <li class="masthead__menu-item masthead__menu-item--lg persist {% if page.url == '/' or page.url == '/index.html' %}selected{% endif %}">
             <a class="rr-nav-brand" href="{{ base_path }}/">
-              {% if site.author.avatar %}
-                {% if site.author.avatar contains "://" %}
-                  {% assign rr_nav_avatar = site.author.avatar %}
-                {% else %}
-                  {% assign rr_nav_avatar = site.author.avatar | prepend: "/images/" | prepend: base_path %}
-                {% endif %}
-                <span class="rr-nav-brand-avatar"><img src="{{ rr_nav_avatar }}" alt="" width="36" height="36" decoding="async"></span>
-              {% endif %}
+              <span class="rr-nav-atom" aria-hidden="true"><span></span><span></span><span></span><b></b></span>
               <span class="rr-nav-brand-name">{{ site.title }}</span>
             </a>
           </li>
