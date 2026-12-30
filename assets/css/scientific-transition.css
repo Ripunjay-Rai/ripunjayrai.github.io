@@ -8,7 +8,7 @@
 }
 @supports (view-transition-name: rr-hero-panel) {
   .masthead{view-transition-name:rr-masthead}
-  :is(.rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero){view-transition-name:rr-hero-panel}
+  :is(.rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-contact-hero){view-transition-name:rr-hero-panel}
   :is(.rr-energy-figure,.rr-shape-panel){view-transition-name:rr-science-figure}
   .author-profile-card.rr-author-science{view-transition-name:rr-profile-panel}
 }
@@ -62,5 +62,5 @@ html[data-rr-nav-direction="back"]::view-transition-new(root){animation-name:rr-
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:0s!important;animation-delay:0s!important}
 }
 @media print{
-  .masthead,#main,.rr-home-backdrop,:is(.rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-energy-figure,.rr-shape-panel,.author-profile-card){view-transition-name:none!important}
+  .masthead,#main,.rr-home-backdrop,:is(.rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-contact-hero,.rr-energy-figure,.rr-shape-panel,.author-profile-card){view-transition-name:none!important}
 }

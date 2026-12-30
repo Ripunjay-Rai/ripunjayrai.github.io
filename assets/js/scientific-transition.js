@@ -4,7 +4,7 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   // Only native navigation events are observed. Clicks, URL history, links and
   // scrolling remain browser-owned, including external and modified clicks.
-  const order = {publications:1,portfolio:2,cv:3};
+  const order = {publications:1,portfolio:2,cv:3,contact:4};
   function index(url) {
     if (!url) return null;
     try {
@@ -20,7 +20,7 @@
   }
   // A hero far outside the viewport should fade in on the destination rather
   // than fly hundreds of pixels into view. Revert the temporary override.
-  const heroSelector = ".rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-energy-figure,.rr-shape-panel,.author-profile-card.rr-author-science";
+  const heroSelector = ".rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-contact-hero,.rr-energy-figure,.rr-shape-panel,.author-profile-card.rr-author-science";
   let hidden = [];
   function restore() {
     for (const item of hidden) item.el.style.viewTransitionName = item.old;

@@ -1,0 +1,14 @@
+/* A consistent, modern academic typesetting system across all pages. */
+:root{
+  --rr-body-font:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --rr-heading-font:"Space Grotesk","Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+body,button,input,select,textarea,figcaption,.masthead__inner-wrap,.page__content,.page__meta,.archive__item-excerpt,.author__bio,.nav__list,.page__footer{font-family:var(--rr-body-font)}
+h1,h2,h3,h4,h5,h6,.archive__item-title,.author__name,.masthead .masthead__menu-item--lg a{font-family:var(--rr-heading-font)}
+body{line-height:1.65}
+h1,h2,h3,h4,h5,h6{font-weight:700}
+#main :is(.rr-hero,.rr-pubs-hero,.rr-port-hero,.rr-cv-hero,.rr-contact-hero) h1{font-weight:700;letter-spacing:-.045em;line-height:1.05}
+#main :is(.rr-home,.rr-pubs,.rr-portfolio,.rr-cv,.rr-contact) h2{font-weight:700;letter-spacing:-.03em}
+.masthead .greedy-nav a{font-weight:600}
+.masthead .greedy-nav .visible-links li:first-child a{font-weight:700;letter-spacing:-.025em}
+@media print{body:has(.rr-cv),body:has(.rr-cv) h1,body:has(.rr-cv) h2,body:has(.rr-cv) h3{font-family:Arial,sans-serif}}

@@ -1,0 +1,30 @@
+/* Contact page — uses the existing shared science backdrop and brand palette. */
+.rr-contact{margin:1.2rem 0 3rem;color:var(--rr-ui-ink)}
+.rr-contact *{box-sizing:border-box}
+.rr-contact-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(1.25rem,4vw,3.5rem);align-items:center;padding:clamp(1.6rem,5vw,4rem);border-radius:25px;background:var(--rr-brand-hero);color:#fff;box-shadow:0 20px 48px rgba(42,43,105,.17)}
+.rr-contact-introduction h2{font-family:var(--rr-heading-font);font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 1.1rem;color:#fff}
+.rr-contact-introduction h2 em{font-style:normal;background:var(--rr-brand-highlight);background-clip:text;-webkit-background-clip:text;color:transparent}
+.rr-contact-introduction p{max-width:590px;font-size:1rem;color:rgba(255,255,255,.86);line-height:1.8;margin:0 0 1.5rem}
+.rr-contact .rr-contact-email{display:inline-flex;align-items:center;gap:.65rem;max-width:100%;padding:.85rem 1.1rem;border-radius:10px;background:#fff;color:#26346b;font-size:clamp(.73rem,1.9vw,.95rem);font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.rr-contact-email span{overflow-wrap:anywhere}
+.rr-contact-email:hover{transform:translateY(-2px);box-shadow:0 10px 24px #0003;text-decoration:none}
+.rr-contact-email i:last-child{font-size:.75em}
+.rr-contact-affiliation{min-width:0;padding:1.5rem 1.6rem;border-radius:17px;background:rgba(12,24,51,.6);border:1px solid rgba(255,255,255,.18)}
+.rr-contact-affiliation-icon{font-size:1.3rem;color:var(--rr-brand-mint);margin-bottom:.6rem}
+.rr-contact-affiliation h3{font-size:1.35rem;color:#fff;margin:0 0 .3rem}
+.rr-contact-affiliation p{color:rgba(255,255,255,.85);font-size:.86rem;margin:.45rem 0;line-height:1.7}
+.rr-contact-affiliation .rr-contact-location{color:#8df0dc;margin-top:1rem}
+.rr-contact-location i{margin-right:.3rem}
+.rr-contact-profiles{margin-top:2.8rem}
+.rr-contact-profiles h2{font-size:clamp(1.5rem,3vw,2.15rem);margin:0 0 1.1rem;color:var(--rr-ui-ink)}
+.rr-contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.rr-contact .rr-contact-card{display:flex;align-items:center;gap:1rem;min-width:0;background:var(--rr-glass-strong,var(--rr-ui-panel));border:1px solid var(--rr-ui-border);border-radius:14px;padding:1.1rem 1.25rem;color:var(--rr-ui-ink);text-decoration:none;box-shadow:0 6px 20px rgba(39,54,102,.05);transition:transform .2s,border-color .2s,box-shadow .2s}
+.rr-contact .rr-contact-card:hover{border-color:var(--rr-ui-accent);transform:translateY(-3px);text-decoration:none;box-shadow:0 10px 28px rgba(39,54,102,.1)}
+.rr-contact-icon{width:45px;height:45px;flex:0 0 45px;display:grid;place-items:center;border-radius:12px;background:var(--rr-brand-icon);color:#5145a9;font-size:1.25rem}
+.rr-contact-card strong,.rr-contact-card small{display:block;line-height:1.6}
+.rr-contact-card strong{font-size:.95rem;font-weight:700}
+.rr-contact-card small{font-size:.78rem;color:var(--rr-ui-muted);overflow-wrap:anywhere}
+.rr-contact-arrow{margin-left:auto;color:var(--rr-ui-accent);font-size:.8rem;flex:0 0 auto}
+.rr-contact a:focus-visible{outline:2px solid var(--rr-brand-mint);outline-offset:4px}
+@media(max-width:760px){.rr-contact-hero{grid-template-columns:1fr}.rr-contact-affiliation{padding:1.2rem}.rr-contact-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rr-contact a{transition:none}}
